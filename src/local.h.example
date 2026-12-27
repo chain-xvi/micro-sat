@@ -1,0 +1,3 @@
+// Copy to src/local.h and enter your private 2.4 GHz network and receiver IP.
+const char *ssid="replace-me", *password="replace-me";
+IPAddress receiver(192,168,1,42);

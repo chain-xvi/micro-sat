@@ -41,47 +41,53 @@ def label(t,x,z,size,c=ink,y=-34):
 def mesh(name,z,c):
  b.ops.wm.stl_import(filepath=os.path.abspath('cad/'+name+'.stl'))
  a=b.context.object;a.location.z=z;finish(a,c,.55)
-mesh('foot',0,white)
-box(0,0,2,166,141,5,ink,2)
-box(0,0,133,20,20,242,steel,1.6)
-mesh('join',111,ink)
-for z in [36,115,148,229]:box(0,0,z,23,23,4,amber,1)
-box(0,0,243,29,29,23,ink,3)
-box(0,0,254,45,42,4,white,1)
-box(0,0,301,96,56,90,white,5)
-box(0,27,301,95,5,88,steel,2)
-box(0,-29,304,68,6,36,ink,2)
-box(0,-32,304,51,.7,25,lcd,.32)
-label('22.6°C',-23,306,10)
-label('48% RH',5,306,5)
-label('BAT 3.92V    PV 5.84V',-23,293,3.8)
-random.seed(41)
-for i in range(46):
- h=random.uniform(.7,3)+4*math.sin(i*.22)**8
- box(-22+i,-33,297+h/2,.72,.3,h,ink)
-label('M I C R O   /   S A T',-30,330,6,ink,-28.3)
-box(24,-28.3,332,13,.8,4,amber,.3)
-label('MS–01',-11,271,5,steel,-28.3)
+mesh('foot',0,ink)
+cyl(0,0,123,4,240,steel)
+cyl(0,0,18,4.1,2,amber)
+box(0,0,233,14,14,24,ink,1)
+box(0,-8.5,233,66,3,31,ink,.9)
 for sign in [-1,1]:
- for z in [264,338]:
-  cyl(sign*40,-28,z,1.8,1,silver,True)
-  box(sign*40,-28.6,z,2,.4,.45,ink)
- for i in range(5):box(sign*(20+4*i),-28,274,2,1,10,ink,.45)
- box(sign*58,0,301,21,10,29,steel,1)
- box(sign*59,0,301,6,11,30,amber,1)
- x=sign*125
- box(x,0,301,118,5,72,ink,1.6)
- box(x,-2.5,301,115,1,68,silver,.4)
+ box(30*sign,-16.5,233,5,13,25,ink,1)
+ box(84*sign,-5,233,126,4,18,steel,.8)
+ box(38*sign,-5,233,3,4.5,18.3,amber,.4)
+ x=99.5*sign
+ box(x,-9,233,113,2.6,66,ink,.9)
+ box(x,-10.36,233,111.5,.15,64.5,silver)
+ random.seed(322)
  for i in range(6):
   for j in range(2):
-   xx=x+(i-2.5)*18.8;zz=301+(j-.5)*33
-   box(xx,-3.3,zz,18.3,.8,32.4,random.choice(pv),.39)
-   for k in range(13):box(xx,-3.75,zz+(k-6)*2.35,18,.05,.12,steel)
-   box(xx,-3.8,zz,.42,.1,32,silver)
-cyl(0,0,347,5,3,steel);cyl(0,0,351,3,6,red)
-b.ops.mesh.primitive_uv_sphere_add(radius=3,location=(0,0,354));finish(b.context.object,red,0)
-def aim(a):a.rotation_euler=(mathutils.Vector((0,0,186))-a.location).to_track_quat('-Z','Y').to_euler()
+   xx=x+(i-2.5)*18.5;zz=233+(j-.5)*32
+   box(xx,-10.55,zz,18.1,.4,31.6,random.choice(pv),.19)
+   for k in range(14):box(xx,-10.8,zz+(k-6.5)*2.2,18,.05,.115,steel)
+   box(xx,-10.85,zz,.42,.1,31.6,silver)
+box(65,-2,215,22,2,54,ink,.7)
+box(65,-4,194,17,2,11,steel,.7)
+box(65,-5.5,194,4,1,3,ink)
+box(0,-24,233,65,2,30,steel,.6)
+box(0,-26,233,61,2.5,29,ink,.8)
+box(0,-27.5,233,50,.6,24,lcd,.2)
+for sign in [-1,1]:
+ for z in [222,244]:cyl(31.3*sign,-25.15,z,.76,.35,silver,True)
+label('22.6°C',-23,239.1,7.8,ink,-28)
+label('BAT 78%',5,239.1,5.25,ink,-28)
+box(0,-28,238.1,47,.1,.25,ink)
+label('684 mW',-23,234.5,4.6,ink,-28)
+label('18520 lx',3,234.5,4.6,ink,-28)
+last=0
+for i in range(60):
+ x=-23.6+i*.8
+ v=math.exp(-((i-36)/22)**2)*(1-.5*math.exp(-((i-29)/3)**2))
+ h=.35+v*random.uniform(3.2,5.4)
+ box(x,-28,228+h/2,.58,.1,h,ink)
+ z=222+4.4*v+.3*math.sin(i*.68)
+ if i:
+  a=box(x-.4,-28,(z+last)/2,math.hypot(.8,z-last)+.15,.1,.43,ink)
+  a.rotation_euler.y=-math.atan2(z-last,.8)
+ last=z
+cyl(0,-9,249,3,2,ink);cyl(0,-9,252,2.5,4,red)
+b.ops.mesh.primitive_uv_sphere_add(radius=2.5,location=(0,-9,254));finish(b.context.object,red,0)
+def aim(a):a.rotation_euler=(mathutils.Vector((0,0,135))-a.location).to_track_quat('-Z','Y').to_euler()
 for pos,power,size in [((-320,-370,690),4100000,420),((340,200,500),3500000,300),((140,-450,220),900000,280)]:
  b.ops.object.light_add(type='AREA',location=pos);a=b.context.object;a.data.energy=power;a.data.shape='DISK';a.data.size=size;aim(a)
-b.ops.object.camera_add(location=(310,-1100,490));a=b.context.object;aim(a);a.data.type='ORTHO';a.data.clip_end=3000;a.data.ortho_scale=422;s.camera=a
+b.ops.object.camera_add(location=(180,-1100,335));a=b.context.object;aim(a);a.data.type='ORTHO';a.data.clip_end=3000;a.data.ortho_scale=355;s.camera=a
 b.ops.render.render(write_still=True)

@@ -1,3 +1,4 @@
 .pio/
 site/satellite.png
 site/worker.mjs
+src/local.h
