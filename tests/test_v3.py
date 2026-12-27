@@ -34,7 +34,7 @@ class Budget(unittest.TestCase):
         self.assertTrue(rows)
         cost = sum(Decimal(r['eur']) * int(r['qty']) for r in rows)
         self.assertGreater(cost, 0)
-        self.assertLessEqual(cost, Decimal('20.00'))
+        self.assertLessEqual(cost, Decimal('25.00'))
         for name in ['site/index.html', 'BOM.md']:
             text = (ROOT / name).read_text()
             self.assertIn(f'€{cost:.2f}', text)

@@ -1,17 +1,18 @@
-"""Generate checkout table, static page and Cloudflare module from v3 sources."""
+"""Generate checkout table, static page and Cloudflare module from v4 sources."""
 from pathlib import Path
 import base64
 import csv
 from decimal import Decimal
 import json
 import markdown
+from budget import check_budget, WING_CAP, BASE_CAP
 
 root = Path(__file__).resolve().parent
 repo = root.parent
 with (repo / 'parts.csv').open(encoding='utf-8') as f:
     rows = list(csv.DictReader(f))
 
-total = Decimal(0)
+
 lines = [
     '## Parts list', '',
     'TinyTronics.nl · 27 December 2026 · Dutch prices including 21% VAT. '
@@ -28,14 +29,17 @@ for r in rows:
             or not path or ':' in path or path.startswith('/') or not r['stock']):
         raise ValueError(r)
     subtotal = qty * price
-    total += subtotal
+
     lines.append(f"| [{r['item']}](https://www.tinytronics.nl/en/{path}) | "
                  f"{r['stock']} | {qty} | €{price:.2f} | €{subtotal:.2f} |")
-if total > 20:
-    raise ValueError(f'Basket exceeds €20 (€{total:.2f})')
+total, addon = check_budget(rows)
+cap = WING_CAP if addon else BASE_CAP
 lines += ['', f'**Total €{total:.2f}** including complete packs. '
-          f'€{20-total:.2f} remains under the €20 cap.', '',
-          '**Reused at €0** — a bamboo skewer, a scrap of wood, insulated wire from a spare cable, '
+          f'€{cap-total:.2f} remains under the €{cap} cap.', '',
+          f'Base €{total-addon:.2f} · Wing upgrade €{addon:.2f}. The upgrade includes a second '
+          'SS22G08 switch to disconnect the solar feed before USB use. The €25 exception '
+          'applies only to this twin-wing build. The general limit stays €20.', '',
+          '**Reused at €0** — a bamboo skewer, a thin wooden crossbar, a scrap of wood, insulated wire from a spare cable, '
           'insulating tape, solder and glue. Use an existing USB-A to USB-C data cable and 5 V supply. '
           'No printer required. If buying any of these, count the full additional price against the cap.']
 (repo / 'BOM.md').write_text('\n'.join(lines)+'\n')

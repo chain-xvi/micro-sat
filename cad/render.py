@@ -6,7 +6,7 @@ s.render.engine='CYCLES'
 s.cycles.samples=36
 s.cycles.use_denoising=False
 s.render.film_transparent=True
-s.render.resolution_x=1260
+s.render.resolution_x=1920
 s.render.resolution_y=1680
 s.render.filepath=os.path.abspath('site/satellite.png')
 s.world=b.data.worlds.new("Studio")
@@ -115,8 +115,29 @@ box(0,-21,10,19,7,5,ink,.5)
 box(0,-21,12.6,21,7,.6,silver,.2)
 box(0,-21,13,11,4,.5,black,.15)
 box(-3,-21,14.4,5,3.8,3,ink,.2)
+# 170 mm scrap crossbar with two unframed 68 x 37 mm modules
+box(0,-8.5,147,170,3,8,wood,.55)
+cells=mat((.005,.014,.042),.38,.22)
+trace=mat((.33,.39,.45),.64)
+for side in [-1,1]:
+ x=64*side
+ box(x,-11,147,68,2,37,ink,.88)
+ box(x,-12.05,147,65,.2,34,cells,.095)
+ for k in range(34):
+  box(x+(k-16.5)*1.9,-12.18,147,.14,.065,32.8,trace)
+ for k in [-1,0,1]:
+  box(x+k*16,-12.19,147,.44,.08,33,steel)
+ for i,c in enumerate([wire,ink]):
+  lead([(x,-9.6,141),(x,-6,139),(side*42,-5.8,142+i),(side*8,-5.8,143+i),
+        (side*(1.3+i*.46),-11,132),(side*(1.3+i*.46),-11,70),
+        (side*(1.3+i*.46),-11,21),(side*6,-6,11),(13,-5,9)],c,.27)
+# Solar disconnect, next to the charger
+box(0,-5,10,19,7,5,ink,.5)
+box(0,-5,12.6,21,7,.6,silver,.2)
+box(0,-5,13,11,4,.5,black,.15)
+box(3,-5,14.4,5,3.8,3,amber,.2)
 def aim(a):a.rotation_euler=(mathutils.Vector((0,-6,80))-a.location).to_track_quat('-Z','Y').to_euler()
 for pos,power,size in [((-180,-220,350),1250000,245),((220,150,270),980000,200),((65,-250,130),310000,175)]:
  b.ops.object.light_add(type='AREA',location=pos);a=b.context.object;a.data.energy=power;a.data.shape='DISK';a.data.size=size;aim(a)
-b.ops.object.camera_add(location=(112,-580,205));a=b.context.object;aim(a);a.data.type='ORTHO';a.data.clip_end=3000;a.data.ortho_scale=191;s.camera=a
+b.ops.object.camera_add(location=(112,-580,205));a=b.context.object;aim(a);a.data.type='ORTHO';a.data.clip_end=3000;a.data.ortho_scale=220;s.camera=a
 b.ops.render.render(write_still=True)

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Micro-Sat v3 — DIY USB-C desktop sensor</title>
-<meta name="description" content="Build a rechargeable ESP32-C3 desk sensor with a tiny OLED, a bamboo skewer, a thermistor and a photoresistor for under €20. Includes Dutch parts prices and wiring.">
+<title>Micro-Sat v4 — DIY USB-C desktop sensor</title>
+<meta name="description" content="Build a rechargeable ESP32-C3 desk sensor with a tiny OLED, a bamboo skewer, two compact solar wings and a USB-C charger. Includes Dutch parts prices and wiring.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff581f'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}
@@ -24,8 +24,8 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(62px,8.35vw,121px);line-height:1;letter-s
 figure{margin:0;position:relative;background:radial-gradient(ellipse,#d8dfe5a8,transparent 71%)}
 figure:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#9da7b7 1px,transparent 1px);background-size:21px 21px;mask-image:radial-gradient(ellipse,#0008,transparent 77%)}
 figure img{display:block;width:100%;position:relative;filter:contrast(1.13) saturate(1.25)}
-.shadow{position:absolute;background:#222a38;opacity:.27;width:72%;height:5%;bottom:7.5%;left:15%;border-radius:50%;filter:blur(7px)}
-.beacon{position:absolute;top:11.35%;left:48.8%;transform:translate(-50%,-50%);width:2.1%;aspect-ratio:1;border-radius:50%;background:#21ff70;box-shadow:0 0 9px 5px #00df47aa;animation:flash 2s infinite}
+.shadow{position:absolute;background:#222a38;opacity:.27;width:44%;height:4%;bottom:8%;left:28%;border-radius:50%;filter:blur(7px)}
+.beacon{position:absolute;top:12%;left:49.2%;transform:translate(-50%,-50%);width:1.55%;aspect-ratio:1;border-radius:50%;background:#21ff70;box-shadow:0 0 9px 5px #00df47aa;animation:flash 2s infinite}
 @keyframes flash{0%,9%,100%{opacity:0}3%{opacity:1}}
 figure figcaption{position:absolute;bottom:0;right:0;color:#62676c}
 section{padding:55px 0 65px;border-top:1px solid #b9bdbf;position:relative}
@@ -47,23 +47,23 @@ footer{padding:30px 0;border-top:1px solid #ccc}
 @media(max-width:500px){#parts td:nth-child(2),#parts th:nth-child(2){display:none}header>a:last-child{display:none}.controls{gap:18px 12px}.stats b{font-size:20px}.stats span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beacon{animation:none}}
 
-figure{overflow:hidden;width:min(100%,510px);margin:auto;padding-bottom:15px}figure .beacon{margin-top:-2px}#run{background:transparent;border-color:#aaa}#run:hover{background:#242a30}.panel{padding:5%;border:5px solid #253e5d}.controls label:last-child{grid-column:span 2}
+figure{overflow:hidden;width:min(100%,690px);margin:auto;padding-bottom:15px}figure .beacon{margin-top:-2px}#run{background:transparent;border-color:#aaa}#run:hover{background:#242a30}.panel{padding:5%;border:5px solid #253e5d}.controls label:last-child{grid-column:span 2}
 #zoom{background:#f6f6f2;border:1px solid #b7bab9;font:600 13px Arial;padding:9px 13px}
 #zoom:hover{background:#20252a;color:white}
-figure.detail img{transform-origin:48.5% 16.8%;transform:translateY(30%) scale(2.85)}
-.detail .shadow{display:none}.detail .beacon{width:6%;top:31.3%;left:49.35%}
+figure.detail img{transform-origin:49% 16.8%;transform:translateY(30%) scale(4.05)}
+.detail .shadow{display:none}.detail .beacon{width:6%;top:26%;left:49.8%}
 @media(max-width:500px){.brand{font-size:16px;gap:4px}nav{font-size:12px}#zoom{font-size:11px;padding:6px}}
 </style>
-<header><a class="brand" href="#"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="currentColor"><path d="M4 10h28v11H4zM16 21h4v11h-4zM9 31h18v3H9z"/><path stroke="white" fill="none" d="M7 16h6l3-3 4 5 3-3h6"/><circle cx="18" cy="5" r="3" fill="#ff591e"/></g></svg>Micro-Sat v3</a>
+<header><a class="brand" href="#"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="currentColor"><path d="M4 10h28v11H4zM16 21h4v11h-4zM9 31h18v3H9z"/><path stroke="white" fill="none" d="M7 16h6l3-3 4 5 3-3h6"/><circle cx="18" cy="5" r="3" fill="#ff591e"/></g></svg>Micro-Sat v4</a>
 <nav><a href="#preview">Telemetry</a><a href="#parts">Parts list</a><a href="#wiring">Wiring</a><a href="#build">Build guide</a></nav>
 <a href="https://github.com/chain-xvi/micro-sat">GitHub</a></header>
 <main><div class="hero"><div>
-<div class="meta tag">DIY desk sensor &nbsp; / &nbsp; MS–03</div>
+<div class="meta tag">DIY desk sensor &nbsp; / &nbsp; MS–04</div>
 <h1>Micro-Sat</h1>
-<p class="intro">A tiny OLED on a bamboo skewer. Track the temperature, watch light and battery levels change, and send readings over Bluetooth or Wi-Fi.</p>
+<p class="intro">Two small solar wings flank a tiny OLED. Track temperature, light and battery level over Bluetooth or Wi-Fi. Charge by USB-C or try a sunny window.</p>
 <div class="buttons"><a href="#build">Build your own &nbsp; ↓</a><a href="#preview">Try telemetry</a></div>
-<div class="stats"><div><b>USB-C</b><span class="meta">Charging</span></div><div><b>0.91″</b><span class="meta">OLED</span></div><div><b>€17.50</b><span class="meta">Incl. VAT</span></div></div></div>
-<figure><div class="shadow"></div><img src="satellite.webp?v=3" width="1260" style="height:auto;aspect-ratio:3/4" alt="3D concept of Micro-Sat v3 with a white OLED and red LED on a thin wooden stick, powered by a single rechargeable cell"><i class="beacon"></i><figcaption class="meta"><button id="zoom" aria-pressed="false">+ Display detail</button></figcaption></figure></div>
+<div class="stats"><div><b>USB-C</b><span class="meta">Charging</span></div><div><b>0.91″</b><span class="meta">OLED</span></div><div><b>€23.40</b><span class="meta">Incl. VAT</span></div></div></div>
+<figure><div class="shadow"></div><img src="satellite.webp?v=4" width="1920" style="height:auto;aspect-ratio:8/7" alt="3D concept of Micro-Sat v4 with two 68 × 37 mm wings, a white OLED and green LED on a thin wooden stick, powered by a single rechargeable cell"><i class="beacon"></i><figcaption class="meta"><button id="zoom" aria-pressed="false">+ Display detail</button></figcaption></figure></div>
 <section id="preview"><span class="num">01 / Simulator</span>
 <div class="sim"><div class="panel"><canvas id="screen" width="128" height="32" aria-label="Simulated OLED with temperature, voltage, light and battery history"></canvas></div>
 <div><h2>Telemetry</h2><p>The top trace follows relative brightness. The lower trace shows estimated battery charge. Adjust the simulated readings, then advance two seconds or let the graph run.</p>
@@ -119,9 +119,9 @@ figure.detail img{transform-origin:48.5% 16.8%;transform:translateY(30%) scale(2
 <tr>
 <td><a href="https://www.tinytronics.nl/en/switches/manual-switches/slide-switches/built-in-flip-switch-on-off-ss22g08">SS22G08 slide switch · 002062</a></td>
 <td>100+</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
 <td style="text-align: right;">€0.60</td>
-<td style="text-align: right;">€0.60</td>
+<td style="text-align: right;">€1.20</td>
 </tr>
 <tr>
 <td><a href="https://www.tinytronics.nl/en/components/resistors/resistors/resistor-4.7k%CF%89-1-4w-10-pieces">4.7 kΩ ¼ W × 10 · 007623</a></td>
@@ -151,16 +151,37 @@ figure.detail img{transform-origin:48.5% 16.8%;transform:translateY(30%) scale(2
 <td style="text-align: right;">€0.10</td>
 <td style="text-align: right;">€0.10</td>
 </tr>
+<tr>
+<td><a href="https://www.tinytronics.nl/en/power/solar-energy/solar-panels/solar-panel-5v-60ma-68x37mm-with-wires">5 V 60 mA panel with wires 68 × 37 mm · 001693</a></td>
+<td>200+</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">€2.50</td>
+<td style="text-align: right;">€5.00</td>
+</tr>
+<tr>
+<td><a href="https://www.tinytronics.nl/en/components/diodes/schottky-diode-40v-3a-1n5822">1N5822 Schottky blocking diode · 004171</a></td>
+<td>1000+</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">€0.15</td>
+<td style="text-align: right;">€0.30</td>
+</tr>
 </tbody>
 </table>
-<p><strong>Total €17.50</strong> including complete packs. €2.50 remains under the €20 cap.</p>
-<p><strong>Reused at €0</strong> — a bamboo skewer, a scrap of wood, insulated wire from a spare cable, insulating tape, solder and glue. Use an existing USB-A to USB-C data cable and 5 V supply. No printer required. If buying any of these, count the full additional price against the cap.</p></section>
+<p><strong>Total €23.40</strong> including complete packs. €1.60 remains under the €25 cap.</p>
+<p>Base €17.50 · Wing upgrade €5.90. The upgrade includes a second SS22G08 switch to disconnect the solar feed before USB use. The €25 exception applies only to this twin-wing build. The general limit stays €20.</p>
+<p><strong>Reused at €0</strong> — a bamboo skewer, a thin wooden crossbar, a scrap of wood, insulated wire from a spare cable, insulating tape, solder and glue. Use an existing USB-A to USB-C data cable and 5 V supply. No printer required. If buying any of these, count the full additional price against the cap.</p></section>
 <section id="wiring"><span class="num">03 / Connections</span><h2>Wiring</h2>
-<p><strong>Soldering required.</strong> Take out the cell and unplug both USB cables before wiring. Solder only to holder leads, pads and component legs. Insulate every joint. Keep B− isolated from OUT− so that the charger can interrupt discharge. Use the printed labels on the specified boards.</p>
-<pre><code class="language-text">5 V USB-A to USB-C → TP4056 charger with protection
+<p><strong>Soldering required.</strong> Cover both panels, take out the cell and unplug both USB cables before wiring. Solder only to holder leads, pads and component legs. Insulate every joint. Keep B− isolated from OUT− so that the charger can interrupt discharge. Use the printed labels on the specified boards.</p>
+<pre><code class="language-text">Left +  ── D1 1N5822 ──┐
+                        ├── SOLAR switch ── IN+   TP4056
+Right + ── D2 1N5822 ──┘
+Both negatives ──────────────────────────── IN−
+           Bands face right, toward SOLAR.
+
+5 V USB-A to USB-C → same TP4056, SOLAR off
                       B+   B−  ⇄  holder + and −
                       OUT− ────── GND for C3 and all loads
-                      OUT+ ── switch ── RUN → C3 5V/VBUS
+                      OUT+ ── RUN switch ── RUN → C3 5V/VBUS
                                          └─ 4k7 ─ GPIO0 ─ 4k7 ─ GND
 
 C3 3V3 ── 10k NTC ─────────── GPIO3 ─ 4k7 ─ GND
@@ -178,6 +199,26 @@ C3 3V3 / GND / GPIO6 / GPIO7 → OLED VCC / GND / SDA / SCL
 </thead>
 <tbody>
 <tr>
+<td>Left and right panel +</td>
+<td>One 1N5822 anode per panel</td>
+<td>Unbanded ends face panels</td>
+</tr>
+<tr>
+<td>Both diode bands</td>
+<td>Join at SOLAR switch common</td>
+<td>Use a separate SS22G08</td>
+</tr>
+<tr>
+<td>SOLAR switched lug</td>
+<td>TP4056 IN+</td>
+<td>Positive pad beside charger USB-C</td>
+</tr>
+<tr>
+<td>Both panel negatives</td>
+<td>TP4056 IN−</td>
+<td>Negative pad beside charger USB-C</td>
+</tr>
+<tr>
 <td>Holder + and −</td>
 <td>TP4056 B+ and B−</td>
 <td>One bare flat-top cell in holder only</td>
@@ -189,7 +230,7 @@ C3 3V3 / GND / GPIO6 / GPIO7 → OLED VCC / GND / SDA / SCL
 </tr>
 <tr>
 <td>OUT+</td>
-<td>Centre lug of one switch pole</td>
+<td>RUN switch common</td>
 <td>Use continuity mode to identify contacts</td>
 </tr>
 <tr>
@@ -230,27 +271,78 @@ C3 3V3 / GND / GPIO6 / GPIO7 → OLED VCC / GND / SDA / SCL
 </tbody>
 </table>
 <p>All nine fixed resistors are 4.7 kΩ. Join the four LED resistors <strong>in parallel</strong> by bundling all four left leads together and all four right leads together. The resulting 1.175 kΩ limits current to roughly 1 mA. One resistor stays spare.</p>
-<p><strong>Keep the switch OFF for charging or programming.</strong> The C3's 5V pad shares USB VBUS. Never connect programming USB with the switch on. The divider senses RUN and cannot measure the cell during programming. The battery feeds the board through its input diode and regulator. Never connect it to 3V3. Check regulator headroom under radio load before relying on readings.</p>
+<p><strong>Use one supply at a time.</strong> IN+ and IN− may be marked simply + and − near the USB socket. Confirm polarity with a meter. Connect panels in parallel only through their individual diodes. Never route panel power to B±, OUT± or the ESP32. Verify each switch with continuity mode and insulate unused terminals.</p>
+<p><strong>Both switches OFF for USB charging or programming.</strong> Unplug both USB cables before enabling solar. Leave RUN off throughout charging. The two diodes protect the panel branches from backfeed. They do not isolate USB VBUS from the charger input pads. The C3's 5V pad shares USB VBUS. Never connect programming USB with RUN on. The divider senses RUN and cannot measure the cell during programming. The battery feeds the board through its input diode and regulator. Never connect it to 3V3. Check regulator headroom under radio load before relying on readings.</p>
 <p><a href="https://catalog.tinytronics.nl/product_files/007204_schematic_of_the_ESP32-C3_Supermini_plus.jpg">C3 schematic</a> · <a href="https://catalog.tinytronics.nl/product_files/000762_pdf_Hefei_MF58.pdf">Thermistor table</a> · <a href="https://catalog.tinytronics.nl/product_files/006011_BAK-N18650CL29-datasheetpdf.pdf">Cell specifications</a></p></section>
 <section id="build"><span class="num">04 / Assembly</span><h2>Build guide</h2>
 <h3>01 / A skewer and a scrap base</h3>
 <p>Use a soldering iron, cutters, multimeter and a small drill or awl. Make a 90 × 50 × 7 mm base from a flat wood offcut. Fix a 150 mm long, 3 mm thick bamboo skewer upright in a snug blind hole, centred 12 mm from the front edge. Trim the point first. Tape the 38 × 12 mm display board directly to the top by the back of its PCB, keeping pressure off the glass. The two sensors hang on opposite sides in open air. Put the LED above the middle, pointing away from the light sensor.</p>
-<p>Run short insulated wires down the rear of the stick, with tape for strain relief. Reuse thin signal wire and thicker short power leads. The LED lights only after the light measurement. Mount the wired holder across the back of the base. Put the ESP32-C3 at front left, switch at centre and charger at front right with its USB-C port slightly over the edge. Leave air around the charger, keep its hot parts clear of the battery and face the C3 antenna away from the metal cell. Insulate board undersides. Keep holder terminals and bare joints covered. Test stability with the USB cable attached and no cell fitted.</p>
+<p>Run short insulated wires down the rear of the stick, with tape for strain relief. Reuse thin signal wire and thicker short power leads. The LED lights only after the light measurement. Mount the wired holder across the back of the base. Put the ESP32-C3 at front left, RUN switch at front centre and charger at front right with its USB-C port slightly over the edge. Leave air around the charger, keep its hot parts clear of the battery and face the C3 antenna away from the metal cell. Insulate board undersides. Keep holder terminals and bare joints covered. Test stability with the USB cable attached and no cell fitted.</p>
 <p>No printer is necessary. For an optional printable version see <a href="https://github.com/chain-xvi/micro-sat/tree/main/cad">CAD and STL files</a>. Print the deck flat, the saddle as exported and use the skewer or the stick model. Use 0.2 mm layers, three walls and a brim if printing the upright rod. The saddle fits behind the display. Dry-fit and glue the joints.</p>
-<h3>02 / Power and charging</h3>
+<h3>02 / Fit the wings</h3>
+<p>Reuse a straight 170 × 8 × 3 mm wooden strip or print one rail.stl flat. Bond it horizontally across the rear of the saddle at display height. Lash it to the stick. Centre each 68 × 37 × 2 mm panel 64 mm from the stick, long side horizontal, wires behind. That leaves a 60 mm centre gap and gives a 196 mm span. Use insulating mounting tape on flat backing away from the terminals. Keep the OLED, LED, thermistor and light sensor clear. Anchor the base to the desk with tape. Test balance with the cell removed.</p>
+<p>Cover the panels before soldering. Their supplied leads are about 15 cm long. Extend each pair with salvaged insulated wire, stagger and insulate the splices and tie them loosely to the stick. Keep the two 1N5822 diodes at the base with their bands pointing toward the SOLAR switch. Label the original switch RUN and the new one SOLAR. Mount SOLAR behind the stick, clear of the holder. Check the <a href="https://github.com/chain-xvi/micro-sat/blob/main/WIRING.md">wiring table</a> before inserting the cell.</p>
+<h3>03 / Power and charging</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>RUN</th>
+<th>SOLAR</th>
+<th>Cable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use the OLED and radios</td>
+<td>ON</td>
+<td>OFF</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Charge by USB-C (primary)</td>
+<td>OFF</td>
+<td>OFF</td>
+<td>Charger only</td>
+</tr>
+<tr>
+<td>Try a sunny window</td>
+<td>OFF</td>
+<td>ON</td>
+<td>Both unplugged</td>
+</tr>
+<tr>
+<td>Flash firmware</td>
+<td>OFF</td>
+<td>OFF</td>
+<td>C3 data port only, cell removed</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>OFF</td>
+<td>OFF</td>
+<td>None, cell removed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Never combine solar and USB.</strong> Return both switches to OFF before changing modes. The solar switch disconnects the positive feed. The panel diodes limit reverse current into the wings but cannot stop voltage reaching the charger's USB-C input. Never leave a USB cable attached during solar use, even if its other end is unplugged.</p>
 <p><strong>Use the protected-output TP4056 in the list.</strong> The BAK cell itself is unprotected. Its standard charge current is 1.375 A and its discharge rating is 8.25 A. This charger supplies up to 1 A at a 4.2 V limit. There is no cell temperature probe or separate load-sharing path. Never short the holder, solder to the cell, use a damaged wrapper or fit the cell backwards. Keep the leads from the holder to B+ and B− as short and protected as possible.</p>
-<p>With everything disconnected, check switch continuity and check for shorts. Verify the holder polarity by tracing each contact. Insert the cell with the switch OFF and confirm polarity at OUT+ relative to OUT−. Charge using <strong>a 5 V USB-A supply rated at least 1 A and a USB-A to USB-C cable</strong> at the charger. This specific board lacks USB-C CC resistors, so a C-to-C cable may supply no power. The indicator near R2 shows charging and the one near R1 indicates full. Charge attended at room temperature on a nonflammable surface. Disconnect immediately for swelling, odour or unusual cell heating.</p>
-<p>Unplug the charging cable before switching on. Verify RUN follows the cell and the 3V3 rail stays close to 3.3 V throughout a radio burst. The 3.80 V cutoff reserves margin for the board diode and regulator and leaves some capacity unused. If the rail sags or the board resets, switch off and check wiring. Do not rely on the firmware cutoff as cell protection. Always switch off before connecting either USB cable. Never use both ports at once.</p>
-<h3>03 / Program and test</h3>
+<p>With everything disconnected, check both switches for continuity and check for shorts. Verify the holder polarity by tracing each contact. Insert the cell with both switches OFF and confirm polarity at OUT+ relative to OUT−. Charge using <strong>a 5 V USB-A supply rated at least 1 A and a USB-A to USB-C cable</strong> at the charger. This specific board lacks USB-C CC resistors, so a C-to-C cable may supply no power. The indicator near R2 shows charging and the one near R1 indicates full. Charge attended at room temperature on a nonflammable surface. Disconnect immediately for swelling, odour or unusual cell heating.</p>
+<p>Unplug the charging cable before switching RUN on. Verify RUN follows the cell and the 3V3 rail stays close to 3.3 V throughout a radio burst. The 3.80 V cutoff reserves margin for the board diode and regulator and leaves some capacity unused. If the rail sags or the board resets, switch off and check wiring. Do not rely on the firmware cutoff as cell protection. Always turn both switches off before connecting either USB cable. Never use both ports at once.</p>
+<h3>04 / Check the window supply</h3>
+<p>Use the panels only for supervised top-ups. Keep the battery and electronics shaded, cool and dry. With no USB, no cell and SOLAR off, meter the panel positives against IN−, then the joined diode bands. Verify polarity in bright light. If the combined source exceeds 5.5 V, leave SOLAR off. Check both wings separately by shading one at a time.</p>
+<p>With both switches off, fit a partly charged cell. Uncover the wings and enable SOLAR only. Verify <strong>4.5–5.5 V under load</strong> at IN+ relative to IN−. Check for stable charging and positive current into the cell using an inline meter in series with the holder lead, installed with power removed. Never place a current meter across a cell. Repeat with each panel shaded, then both exposed. If voltage collapses, charging cycles or current is negligible, switch SOLAR off and use USB instead. No confirmed charge rate is available without a bench test.</p>
+<p>The two 60 mA ratings add to an ideal 120 mA at roughly 5 V before losses. Window glass, angle, shade and diode drop reduce that. The stock TP4056 can request up to 1 A and has no solar input regulation or MPPT. Weak sunlight can yield zero useful charge. The charger controls termination at 4.2 V. Do not float the cell indefinitely or bypass the charger. The OLED's light reading is independent of panel current.</p>
+<h3>05 / Program and test</h3>
 <p>Install <a href="https://docs.platformio.org/en/latest/core/installation/index.html">PlatformIO Core</a>. With battery power disconnected, plug a USB-C data cable into the ESP32-C3. Run <code>pio run</code> then <code>pio run -t upload</code> from the repository root. If needed hold BOOT, tap RESET and release BOOT to enter download mode. The firmware uses the C3 USB serial interface at 115200 baud. The divider reads the USB rail while programming. Ignore battery telemetry until USB is unplugged. Unplug USB before connecting the battery.</p>
 <p>Start on a charged cell. Expect an LED flash every two seconds and a white-on-black screen. If blank, check the 3.3 V rail, shared ground, SDA/SCL order, display address 0x3C and polarity. If it resets during radio activity, disconnect and check the cell voltage under load, contacts and supply wiring. Never bridge the protection circuit.</p>
-<h3>04 / Light and charge history</h3>
+<h3>06 / Light and charge history</h3>
 <p>LIT is relative brightness, BAT is a voltage-based estimate. Each line shows 80 samples, about 160 seconds, with the newest point at right. History resets after power loss. Shade and uncover the photoresistor to check the upper line. The lower line can stay flat for several minutes. Both use a 0–100% scale. Disconnect when idle to conserve charge and limit OLED wear.</p>
-<p>Calibrate the battery divider by multiplying batteryScale in src/main.cpp by meter volts divided by displayed volts, then flash again. Usable charge percentage uses a rough linear scale of 3.80–4.20 V. Expect errors due to cell chemistry and voltage sag. The firmware blanks the OLED and enters deep sleep below 3.80 V. Turn the switch OFF promptly, as hardware still draws current. After charging unplug USB and switch back on. The 10 kΩ thermistor uses B = 3950 K. For a closer temperature estimate, enter the measured rail in millivolts as railMV. Its 5% tolerance limits accuracy.</p>
-<h3>05 / Bluetooth and Wi-Fi</h3>
+<p>Calibrate the battery divider by multiplying batteryScale in src/main.cpp by meter volts divided by displayed volts, then flash again. Usable charge percentage uses a rough linear scale of 3.80–4.20 V. Expect errors due to cell chemistry and voltage sag. The firmware blanks the OLED and enters deep sleep below 3.80 V. Turn both switches OFF promptly, as hardware still draws current. After charging unplug USB and switch back on. The 10 kΩ thermistor uses B = 3950 K. For a closer temperature estimate, enter the measured rail in millivolts as railMV. Its 5% tolerance limits accuracy.</p>
+<h3>07 / Bluetooth and Wi-Fi</h3>
 <p>Nearby BLE scanners can see the public service data. Look for UUID <code>478145da-2a19-4df7-8fd5-579b61033fb2</code>. The seven bytes following the UUID are version (u8), charge percent (u8), hundredths °C (signed 16-bit, −32768 if invalid), millivolts (u16) and brightness percent (u8), in little-endian order. Try <code>python tools/receive.py --hex "03 44 d4 08 e8 0f 49"</code> to decode a sample.</p>
 <p>To enable Wi-Fi, copy src/local.h.example to src/local.h. Enter a private 2.4 GHz network and your receiver's LAN IP, then rebuild and upload. Never publish local.h or a binary containing credentials. Allow local UDP on port 4210 and run <code>python tools/receive.py</code> on that computer. The C3 sends one JSON packet per sample while connected. Use a trusted network. UDP is unencrypted and delivery is best effort. The website simulator uses synthetic readings only.</p></section>
-</main><footer class="meta"><a href="https://github.com/chain-xvi/micro-sat">Source files</a>v3 · Bench testing pending<a href="#">Top ↑</a></footer>
+</main><footer class="meta"><a href="https://github.com/chain-xvi/micro-sat">Source files</a>v4 · Bench testing pending<a href="#">Top ↑</a></footer>
 <script>
 const zoom=document.querySelector('#zoom');
 zoom.onclick=()=>{
