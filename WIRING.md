@@ -1,33 +1,35 @@
 ## Wiring
 
-**Soldering required.** Unplug both USB cables and the battery, cover the wings and keep the pouch away from the workbench. Use a common G return. Verify labels and polarity before applying power. Insulate exposed conductors individually.
+**Soldering required.** Take out the cell and unplug both USB cables before wiring. Solder only to holder leads, pads and component legs. Insulate every joint. Keep B− isolated from OUT− so that the charger can interrupt discharge. Use the printed labels on the specified boards.
 
 ~~~text
-LEFT +  ── 1N4001 ──┐
-                     ├─ VIN+ [INA260] VIN− ── VIN [bq25185] 4.5V ── Itsy BAT
-RIGHT + ── 1N4001 ──┘                               │   │
-                              5 V USB-C backup ─────┘   JST ⇄ protected cell
-                                    charger BAT pad ── 10k ── A4 ── 10k ── G
+5 V USB-A to USB-C → TP4056 charger with protection
+                      B+   B−  ⇄  holder + and −
+                      OUT− ────── GND for C3 and all loads
+                      OUT+ ── switch ── RUN → C3 5V/VBUS
+                                         └─ 4k7 ─ GPIO0 ─ 4k7 ─ GND
 
-Itsy 3V3 ── HAT + AHT20 + INA260 logic + BH1750
-Itsy SDA/SCL ── AHT20 (38) + INA260 (40) + BH1750 (23)   [hex]
+C3 3V3 ── 10k NTC ─────────── GPIO3 ─ 4k7 ─ GND
+C3 3V3 ── GL5528 ── 4k7 ───── GPIO1 ─ 4k7 ─ GND
+GPIO10 ── 4 parallel 4k7 ──── LED anode → cathode → GND
+C3 3V3 / GND / GPIO6 / GPIO7 → OLED VCC / GND / SDA / SCL
 ~~~
 
-| From | To | Detail |
+| Connection | Destination | Check |
 |---|---|---|
-| Both panel negatives | G | Common with Itsy, display, sensors and charger |
-| Each panel + | Separate 1N4001 anode | Striped ends join at INA260 VIN+ |
-| INA260 VIN− | Charger VIN | Only solar path. Leave VB jumper closed to sense VIN+ |
-| Protected cell | Charger JST via 50 cm extension | Check polarity through extension with meter |
-| Charger 4.5V load | Itsy BAT | 4.5 V maximum, follows cell on battery |
-| Charger EN | G | Disable unused buck. Leave 3V and VU open |
-| Charger BAT pad | 10 kΩ → A4 (37) → 10 kΩ → G | Sense only |
-| Itsy 3.3V | HAT VCC, AHT20 VIN, INA260 VCC, BH1750 VIN | Never connect solar VIN+ to logic |
-| Itsy G | All module grounds | Include HAT |
-| Itsy SCK (19), MOSI (21) | HAT CLK, DIN | 4-wire SPI, MISO unused |
-| D32, D33 | HAT CS, DC | In that order |
-| D14, A0 (25) | HAT RST, BUSY | BUSY is an MCU input |
-| SDA (15), SCL (27) | All three sensor SDA, SCL in parallel | 100 kHz, factory addresses |
-| D13 | 1 kΩ → red LED anode | Short leg / flat side to G |
+| Holder + and − | TP4056 B+ and B− | One bare flat-top cell in holder only |
+| OUT− | C3 GND | Ground for every load and divider |
+| OUT+ | Centre lug of one switch pole | Use continuity mode to identify contacts |
+| Matching outer lug | RUN to C3 5V and battery divider | Insulate all unused lugs |
+| RUN via R1 | GPIO0 with R2 to GND | Half cell voltage when running |
+| 3V3 via NTC | GPIO3 with R3 to GND | About 1.06 V at 25 °C |
+| 3V3 via GL5528 then R4 | GPIO1 with R5 to GND | Brighter gives higher voltage, up to 1.65 V |
+| GPIO10 via R6–R9 in parallel | LED long lead | Short lead goes to GND |
+| 3V3 and GND | OLED VCC and GND | Use 3.3 V only |
+| GPIO6 and GPIO7 | OLED SDA and SCL | I²C address 0x3C |
 
-[ItsyBitsy pinout](https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts) · [Charger](https://learn.adafruit.com/adafruit-bq25185-usb-dc-solar-charger-with-3-3v-buck-board/pinouts) · [INA260](https://learn.adafruit.com/adafruit-ina260-current-voltage-power-sensor-breakout/pinouts) · [BH1750](https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts) · [Waveshare V4](https://www.waveshare.com/wiki/2.13inch_e-Paper_HAT_Manual)
+All nine fixed resistors are 4.7 kΩ. Join the four LED resistors **in parallel** by bundling all four left leads together and all four right leads together. The resulting 1.175 kΩ limits current to roughly 1 mA. One resistor stays spare.
+
+**Keep the switch OFF for charging or programming.** The C3's 5V pad shares USB VBUS. Never connect programming USB with the switch on. The divider senses RUN and cannot measure the cell during programming. The battery feeds the board through its input diode and regulator. Never connect it to 3V3. Check regulator headroom under radio load before relying on readings.
+
+[C3 schematic](https://catalog.tinytronics.nl/product_files/007204_schematic_of_the_ESP32-C3_Supermini_plus.jpg) · [Thermistor table](https://catalog.tinytronics.nl/product_files/000762_pdf_Hefei_MF58.pdf) · [Cell specifications](https://catalog.tinytronics.nl/product_files/006011_BAK-N18650CL29-datasheetpdf.pdf)

@@ -3,11 +3,11 @@ import bpy as b, math, mathutils, os, random
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene
 s.render.engine='CYCLES'
-s.cycles.samples=24
+s.cycles.samples=36
 s.cycles.use_denoising=False
 s.render.film_transparent=True
-s.render.resolution_x=1500
-s.render.resolution_y=1560
+s.render.resolution_x=1260
+s.render.resolution_y=1680
 s.render.filepath=os.path.abspath('site/satellite.png')
 s.world=b.data.worlds.new("Studio")
 s.world.color=(.52,.57,.67)
@@ -19,8 +19,7 @@ def mat(c,m=0,r=.38,e=0):
  return a
 white=mat((.82,.83,.8),.22);ink=mat((.011,.016,.025),.28)
 steel=mat((.23,.27,.31),.85);silver=mat((.65,.69,.74),.8)
-amber=mat((1,.185,.012),.25);red=mat((1,.025,.002),.1,.18,2)
-lcd=mat((.72,.76,.69));pv=[mat((.012+i*.004,.033+i*.008,.098+i*.021),.53,.24) for i in range(4)]
+amber=mat((1,.185,.012),.25);green=mat((.025,.96,.23),.1,.18,1.1)
 def finish(a,c,r):
  a.data.materials.append(c)
  if r:
@@ -34,60 +33,90 @@ def box(x,y,z,w,d,h,c,r=0):
 def cyl(x,y,z,r,h,c,front=False):
  b.ops.mesh.primitive_cylinder_add(vertices=48,radius=r,depth=h,location=(x,y,z),rotation=(1.571 if front else 0,0,0))
  return finish(b.context.object,c,.25)
-font=b.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
+font=b.data.fonts.load('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf')
 def label(t,x,z,size,c=ink,y=-34):
  b.ops.object.text_add(location=(x,y,z),rotation=(math.pi/2,0,0))
  a=b.context.object;a.data.body=t;a.data.font=font;a.data.size=size;a.data.materials.append(c)
-def mesh(name,z,c):
- b.ops.wm.stl_import(filepath=os.path.abspath('cad/'+name+'.stl'))
- a=b.context.object;a.location.z=z;finish(a,c,.55)
-mesh('foot',0,ink)
-cyl(0,0,123,4,240,steel)
-cyl(0,0,18,4.1,2,amber)
-box(0,0,233,14,14,24,ink,1)
-box(0,-8.5,233,66,3,31,ink,.9)
-for sign in [-1,1]:
- box(30*sign,-16.5,233,5,13,25,ink,1)
- box(84*sign,-5,233,126,4,18,steel,.8)
- box(38*sign,-5,233,3,4.5,18.3,amber,.4)
- x=99.5*sign
- box(x,-9,233,113,2.6,66,ink,.9)
- box(x,-10.36,233,111.5,.15,64.5,silver)
- random.seed(322)
- for i in range(6):
-  for j in range(2):
-   xx=x+(i-2.5)*18.5;zz=233+(j-.5)*32
-   box(xx,-10.55,zz,18.1,.4,31.6,random.choice(pv),.19)
-   for k in range(14):box(xx,-10.8,zz+(k-6.5)*2.2,18,.05,.115,steel)
-   box(xx,-10.85,zz,.42,.1,31.6,silver)
-box(65,-2,215,22,2,54,ink,.7)
-box(65,-4,194,17,2,11,steel,.7)
-box(65,-5.5,194,4,1,3,ink)
-box(0,-24,233,65,2,30,steel,.6)
-box(0,-26,233,61,2.5,29,ink,.8)
-box(0,-27.5,233,50,.6,24,lcd,.2)
-for sign in [-1,1]:
- for z in [222,244]:cyl(31.3*sign,-25.15,z,.76,.35,silver,True)
-label('22.6°C',-23,239.1,7.8,ink,-28)
-label('BAT 78%',5,239.1,5.25,ink,-28)
-box(0,-28,238.1,47,.1,.25,ink)
-label('684 mW',-23,234.5,4.6,ink,-28)
-label('18520 lx',3,234.5,4.6,ink,-28)
-last=0
-for i in range(60):
- x=-23.6+i*.8
- v=math.exp(-((i-36)/22)**2)*(1-.5*math.exp(-((i-29)/3)**2))
- h=.35+v*random.uniform(3.2,5.4)
- box(x,-28,228+h/2,.58,.1,h,ink)
- z=222+4.4*v+.3*math.sin(i*.68)
- if i:
-  a=box(x-.4,-28,(z+last)/2,math.hypot(.8,z-last)+.15,.1,.43,ink)
-  a.rotation_euler.y=-math.atan2(z-last,.8)
- last=z
-cyl(0,-9,249,3,2,ink);cyl(0,-9,252,2.5,4,red)
-b.ops.mesh.primitive_uv_sphere_add(radius=2.5,location=(0,-9,254));finish(b.context.object,red,0)
-def aim(a):a.rotation_euler=(mathutils.Vector((0,0,135))-a.location).to_track_quat('-Z','Y').to_euler()
-for pos,power,size in [((-320,-370,690),4100000,420),((340,200,500),3500000,300),((140,-450,220),900000,280)]:
+def lead(points,c,r=.29):
+ data=b.data.curves.new('insulation','CURVE');data.dimensions='3D';data.bevel_depth=r;data.bevel_resolution=3
+ spline=data.splines.new('BEZIER');spline.bezier_points.add(len(points)-1)
+ for pt,xyz in zip(spline.bezier_points,points):
+  pt.co=xyz;pt.handle_left_type='AUTO';pt.handle_right_type='AUTO'
+ a=b.data.objects.new('lead',data);s.collection.objects.link(a);data.materials.append(c)
+wood=mat((.63,.37,.155),0,.64);edge=mat((.31,.142,.053));gold=mat((.86,.48,.12),.76)
+black=mat((.001,.003,.006),.22,.19);blue=mat((.005,.06,.18));wire=mat((.59,.02,.008))
+glow=mat((.73,.91,1),0,.34,1.8);mint=mat((.012,.35,.32),.14)
+# Reclaimed plywood, skewer and taped-down ribbon
+for z,c in [(0,wood),(1.4,edge),(2.8,wood),(4.2,edge),(5.6,wood)]:
+ box(0,0,z+.7,90,50,1.4,c,.42)
+cyl(0,-13,76,1.5,150,wood)
+for i,c in enumerate([ink,ink,wire,ink,ink,ink,ink]):
+ x=(i-3)*.39
+ lead([(-18+i,-8,10),(-9,-7+i*.4,9), (x,-11.3,15),(x,-11.3,23),(x,-11.3,76),(x,-11.3,97),(x,-11.3,135),(x,-11.3,140),(-16+i,-14,146)],c,.24)
+for z in [19,76,136]:cyl(0,-12.68,z,2.1,2.4,ink)
+box(0,-13,147,14,6,10,ink,.5)
+# Exposed OLED PCB, pads, bezel and white pixels
+box(0,-16.7,147,38,1.4,12,blue,.36)
+for x in [-17.2,17.2]:
+ for z in [142.7,151.3]:
+  cyl(x,-17.5,z,.92,.16,gold,True);cyl(x,-17.61,z,.62,.08,ink,True)
+box(0,-18,147,29,1.25,10.8,black,.36)
+box(0,-18.68,147,23,.12,6.1,ink,.05)
+for i in range(4):cyl(-15.47,-17.6,143.4+i*2.4,.56,.52,silver,True)
+label('22.6 C    4.07 V',-10.85,148.58,1.86,glow,-18.92)
+label('LIT 73%',-10.85,146.58,1.7,glow,-18.92)
+label('BAT 68%',-10.85,144.44,1.7,glow,-18.92)
+for j in range(2):
+ for i in range(50):
+  x=-2.6+i*.272
+  v=(.48+.23*math.sin(i*.25)+.14*math.cos(i*.72)+.08*math.sin(i*1.9)) if j==0 else .86-.18*i/49
+  z=146.1-2.03*j+round(v*8)*.18
+  if i:
+   a=box(x-.136,-18.95,(z+last)/2,math.hypot(.272,z-last)+.065,.058,.143,glow)
+   a.rotation_euler.y=-math.atan2(z-last,.272)
+  last=z
+# LED, exposed photocell and thermistor
+for x in [-.65,.65]:cyl(x,-15,153,.16,4,silver)
+cyl(0,-15,155.55,1.85,.75,green);cyl(0,-15,156.9,1.5,2.5,green)
+b.ops.mesh.primitive_uv_sphere_add(radius=1.5,location=(0,-15,158));finish(b.context.object,green,0)
+for i in [-1,1]:
+ lead([(16,-15,147+i),(20,-15,147+i),(22,-15,147+i)],silver,.16)
+ lead([(-16,-15,147+i),(-21,-15,147+i),(-23,-15,147+i*.4)],silver,.16)
+cyl(22,-16,147,2.5,1.8,edge,True);cyl(22,-17,147,2.32,.2,wood,True)
+for i in range(5):box(22,-17.14,146+i*.52,3,.1,.2,edge)
+b.ops.mesh.primitive_uv_sphere_add(radius=1.52,location=(-23,-15,147));finish(b.context.object,ink,0)
+# 18650 spring holder and two low-level boards, facing forward
+box(0,12,8.5,77,21,3,ink,.7)
+for x in [-37,37]:box(x,12,16,3,21,18,ink,1)
+a=cyl(0,12,18.6,9.1,65,mint);a.rotation_euler.y=math.pi/2
+for x in [-33,33]:
+ a=cyl(x,12,18.6,5,3,silver);a.rotation_euler.y=math.pi/2
+label('18650     +',-15,17,4.2,ink,2.9)
+for side in [-1,1]:
+ x=side*25
+ box(x,-12 if side<0 else -13,8.5,18,23 if side<0 else 29,1.5,blue if side==1 else ink,.48)
+ offset=0 if side<0 else 2.5
+ box(x,-21.5-offset,10.8,9,7.4,3.4,silver,.64)
+ box(x,-25.23-offset,10.8,7.7,.2,2,black,.09)
+ box(x,-25.38-offset,10.8,6,.2,.39,steel)
+ box(x,-12,10,6,6,1.8,ink,.3)
+ for i in range(8):
+  for j in [-1,1]:
+   cyl(x+7.5*j,-21+i*2.54,9.31,.68,.23,gold)
+   cyl(x+7.5*j,-21+i*2.54,9.46,.36,.15,ink)
+   box(x+j*4.8,-18+i*1.9,9.56,1.24,.75,.58,silver,.08)
+ if side<0:box(x,-3,10,8,2,1.6,wood,.2)
+ else:box(x,-5,10,4,4,1.6,ink,.2)
+for i,c in enumerate([wire,ink]):
+ lead([(32,8+i,11),(41,5+i,9),(38,-3+i,9),(30,-3+i,9.8)],c,.52)
+ lead([(19,-7+i,9.8),(10,-6+i,8),(-7,-5+i,8),(-19,-4+i,9.8)],c,.49)
+# Slide switch near the front edge
+box(0,-21,10,19,7,5,ink,.5)
+box(0,-21,12.6,21,7,.6,silver,.2)
+box(0,-21,13,11,4,.5,black,.15)
+box(-3,-21,14.4,5,3.8,3,ink,.2)
+def aim(a):a.rotation_euler=(mathutils.Vector((0,-6,80))-a.location).to_track_quat('-Z','Y').to_euler()
+for pos,power,size in [((-180,-220,350),1250000,245),((220,150,270),980000,200),((65,-250,130),310000,175)]:
  b.ops.object.light_add(type='AREA',location=pos);a=b.context.object;a.data.energy=power;a.data.shape='DISK';a.data.size=size;aim(a)
-b.ops.object.camera_add(location=(180,-1100,335));a=b.context.object;aim(a);a.data.type='ORTHO';a.data.clip_end=3000;a.data.ortho_scale=355;s.camera=a
+b.ops.object.camera_add(location=(112,-580,205));a=b.context.object;aim(a);a.data.type='ORTHO';a.data.clip_end=3000;a.data.ortho_scale=191;s.camera=a
 b.ops.render.render(write_still=True)

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Micro-Sat v2 — Solar desktop satellite build guide</title>
-<meta name="description" content="Build a solar-assisted desktop satellite with an ESP32, two solar wings, e-paper telemetry and an 8 mm stick stand. Includes Dutch parts prices and wiring.">
+<title>Micro-Sat v3 — DIY USB-C desktop sensor</title>
+<meta name="description" content="Build a rechargeable ESP32-C3 desk sensor with a tiny OLED, a bamboo skewer, a thermistor and a photoresistor for under €20. Includes Dutch parts prices and wiring.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff581f'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}
@@ -24,10 +24,10 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(62px,8.35vw,121px);line-height:1;letter-s
 figure{margin:0;position:relative;background:radial-gradient(ellipse,#d8dfe5a8,transparent 71%)}
 figure:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#9da7b7 1px,transparent 1px);background-size:21px 21px;mask-image:radial-gradient(ellipse,#0008,transparent 77%)}
 figure img{display:block;width:100%;position:relative;filter:contrast(1.13) saturate(1.25)}
-.shadow{position:absolute;background:#222a38;opacity:.27;width:20%;height:3%;bottom:11%;left:40%;border-radius:50%;filter:blur(7px)}
-.beacon{position:absolute;top:17.65%;left:49.55%;transform:translate(-50%,-50%);width:1.5%;aspect-ratio:1;border-radius:50%;background:#ff3b00;box-shadow:0 0 9px 5px #ff3500aa;animation:flash 3s infinite}
-@keyframes flash{0%,9%,20%,100%{opacity:0}4%,14%{opacity:1}}
-figure figcaption{position:absolute;bottom:2%;right:0;color:#62676c}
+.shadow{position:absolute;background:#222a38;opacity:.27;width:72%;height:5%;bottom:7.5%;left:15%;border-radius:50%;filter:blur(7px)}
+.beacon{position:absolute;top:11.35%;left:48.8%;transform:translate(-50%,-50%);width:2.1%;aspect-ratio:1;border-radius:50%;background:#21ff70;box-shadow:0 0 9px 5px #00df47aa;animation:flash 2s infinite}
+@keyframes flash{0%,9%,100%{opacity:0}3%{opacity:1}}
+figure figcaption{position:absolute;bottom:0;right:0;color:#62676c}
 section{padding:55px 0 65px;border-top:1px solid #b9bdbf;position:relative}
 h2{font-size:clamp(38px,4.4vw,64px);letter-spacing:-.06em;line-height:1.1;margin-bottom:25px}
 h3{font-size:24px;letter-spacing:-.04em;margin:34px 0 10px}
@@ -35,7 +35,7 @@ section p{max-width:810px;color:#424a50;margin:14px 0}
 .num{color:#b43b0c;display:block;margin-bottom:17px}
 .sim{grid-template-columns:48% 46%;gap:6%}
 .panel{padding:6%;border-radius:15px;background:#242a30;box-shadow:0 10px 24px #17233224}
-canvas{display:block;width:100%;background:#dce1d4;image-rendering:pixelated;border-radius:3px}
+canvas{display:block;width:100%;background:#060a12;image-rendering:pixelated;border-radius:3px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:17px 26px;margin:25px 0}
 label{font-weight:bold;font-size:14px}output{float:right}input{display:block;width:100%;accent-color:#e95017;margin:11px 0 0}
 table{width:100%;border-collapse:collapse;text-align:left;margin:28px 0}
@@ -47,31 +47,31 @@ footer{padding:30px 0;border-top:1px solid #ccc}
 @media(max-width:500px){#parts td:nth-child(2),#parts th:nth-child(2){display:none}header>a:last-child{display:none}.controls{gap:18px 12px}.stats b{font-size:20px}.stats span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beacon{animation:none}}
 
-figure{overflow:hidden}
+figure{overflow:hidden;width:min(100%,510px);margin:auto;padding-bottom:15px}figure .beacon{margin-top:-2px}#run{background:transparent;border-color:#aaa}#run:hover{background:#242a30}.panel{padding:5%;border:5px solid #253e5d}.controls label:last-child{grid-column:span 2}
 #zoom{background:#f6f6f2;border:1px solid #b7bab9;font:600 13px Arial;padding:9px 13px}
 #zoom:hover{background:#20252a;color:white}
-figure.detail img{transform-origin:49% 24%;transform:translateY(25%) scale(4)}
-.detail .shadow{display:none}.detail .beacon{width:5%;top:23.6%;left:51.2%}
-@media(max-width:500px){.brand{font-size:16px;gap:4px}nav{font-size:12px}#zoom{font-size:11px;padding:7px}}
+figure.detail img{transform-origin:48.5% 16.8%;transform:translateY(30%) scale(2.85)}
+.detail .shadow{display:none}.detail .beacon{width:6%;top:31.3%;left:49.35%}
+@media(max-width:500px){.brand{font-size:16px;gap:4px}nav{font-size:12px}#zoom{font-size:11px;padding:6px}}
 </style>
-<header><a class="brand" href="#"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(-32 18 18)" fill="currentColor"><rect x="1" y="12" width="9" height="12"/><rect x="12" y="10" width="12" height="16" rx="2"/><rect x="26" y="12" width="9" height="12"/><circle cx="18" cy="5" r="3" fill="#ff591e"/></g></svg>Micro-Sat v2</a>
+<header><a class="brand" href="#"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g fill="currentColor"><path d="M4 10h28v11H4zM16 21h4v11h-4zM9 31h18v3H9z"/><path stroke="white" fill="none" d="M7 16h6l3-3 4 5 3-3h6"/><circle cx="18" cy="5" r="3" fill="#ff591e"/></g></svg>Micro-Sat v3</a>
 <nav><a href="#preview">Telemetry</a><a href="#parts">Parts list</a><a href="#wiring">Wiring</a><a href="#build">Build guide</a></nav>
 <a href="https://github.com/chain-xvi/micro-sat">GitHub</a></header>
 <main><div class="hero"><div>
-<div class="meta tag">Desktop satellite &nbsp; / &nbsp; MS–02</div>
+<div class="meta tag">DIY desk sensor &nbsp; / &nbsp; MS–03</div>
 <h1>Micro-Sat</h1>
-<p class="intro">Two solar wings, a bare e-ink display and one slim stick. Watch solar power and light change throughout the day, or read the data over BLE and Wi-Fi.</p>
+<p class="intro">A tiny OLED on a bamboo skewer. Track the temperature, watch light and battery levels change, and send readings over Bluetooth or Wi-Fi.</p>
 <div class="buttons"><a href="#build">Build your own &nbsp; ↓</a><a href="#preview">Try telemetry</a></div>
-<div class="stats"><div><b>2 × 1.2 W</b><span class="meta">Solar array</span></div><div><b>2.13″</b><span class="meta">E-ink</span></div><div><b>€125.28</b><span class="meta">Est. parts</span></div></div></div>
-<figure><div class="shadow"></div><img src="satellite.webp?v=2" width="1500" style="height:auto;aspect-ratio:1500/1560" alt="3D concept of Micro-Sat v2 with a red beacon, two solar panels and e-paper face on an 8 mm stick"><i class="beacon"></i><figcaption class="meta"><button id="zoom" aria-pressed="false">+ Display detail</button></figcaption></figure></div>
+<div class="stats"><div><b>USB-C</b><span class="meta">Charging</span></div><div><b>0.91″</b><span class="meta">OLED</span></div><div><b>@PRICE@</b><span class="meta">Incl. VAT</span></div></div></div>
+<figure><div class="shadow"></div><img src="satellite.webp?v=3" width="1260" style="height:auto;aspect-ratio:3/4" alt="3D concept of Micro-Sat v3 with a white OLED and red LED on a thin wooden stick, powered by a single rechargeable cell"><i class="beacon"></i><figcaption class="meta"><button id="zoom" aria-pressed="false">+ Display detail</button></figcaption></figure></div>
 <section id="preview"><span class="num">01 / Simulator</span>
-<div class="sim"><div class="panel"><canvas id="screen" width="250" height="122" aria-label="Simulated e-ink readings and solar power bars and light curve"></canvas></div>
-<div><h2>Telemetry</h2><p>The bars show combined solar input in mW. The line tracks ambient light in lux. Both use logarithmic scales. Adjust a reading to preview the latest sample, then advance the five-minute cycle.</p>
-<div class="controls"></div><button id="step">Advance 5 min →</button> <span class="meta" id="count" aria-live="polite"></span></div></div></section>
+<div class="sim"><div class="panel"><canvas id="screen" width="128" height="32" aria-label="Simulated OLED with temperature, voltage, light and battery history"></canvas></div>
+<div><h2>Telemetry</h2><p>The top trace follows relative brightness. The lower trace shows estimated battery charge. Adjust the simulated readings, then advance two seconds or let the graph run.</p>
+<div class="controls"></div><button id="step">+2 seconds</button> <button id="run">Run</button> <span class="meta" id="count" aria-live="polite"></span></div></div></section>
 <section id="parts"><span class="num">02 / Dutch sourcing</span>@BOM@</section>
 <section id="wiring"><span class="num">03 / Connections</span>@WIRING@</section>
 <section id="build"><span class="num">04 / Assembly</span>@BUILD@</section>
-</main><footer class="meta"><a href="https://github.com/chain-xvi/micro-sat">Source files</a>Prototype · Bench testing pending<a href="#">Top ↑</a></footer>
+</main><footer class="meta"><a href="https://github.com/chain-xvi/micro-sat">Source files</a>v3 · Bench testing pending<a href="#">Top ↑</a></footer>
 <script>
 const zoom=document.querySelector('#zoom');
 zoom.onclick=()=>{
@@ -80,31 +80,36 @@ zoom.onclick=()=>{
  zoom.textContent=detail?'− Full view':'+ Display detail';
 };
 const ctx=document.querySelector('canvas').getContext('2d');
-const historyPairs=Array.from({length:60},(_,i)=>{
- const sun=Math.exp(-Math.pow((i-39)/17,2)),cloud=1-.93*Math.exp(-Math.pow((i-32)/3,2));
- return [Math.round(1400*sun*cloud*(.72+.25*Math.sin(i*1.6))),Math.round(44000*sun*cloud)]
-});
-let n=0;
-const inputs=[['Temp','°C',-5,45,.1,22.6],['Battery','%',0,100,1,78],['Solar',' mW',0,2500,1,684],['Light',' lx',0,117750,1,18520]].map(([name,unit,min,max,step,v])=>{
+const historyPairs=Array.from({length:80},(_,i)=>[
+ Math.round(54+23*Math.sin(i*.22)+11*Math.cos(i*.84)+6*Math.sin(i*1.6)), Math.round(77-i*.11)
+]);
+let n=0,timer=null;
+const inputs=[['Temp','°C',0,45,.1,22.6],['Battery','%',0,100,1,68],['Light','%',0,100,1,73]].map(([name,unit,min,max,step,v])=>{
  const l=document.createElement('label');l.innerHTML=name+'<output></output><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" aria-label="'+name+'">';
  document.querySelector('.controls').append(l);const a=l.lastChild;
  a.oninput=draw;a.unit=unit;return a});
 function draw(){
- const [t,b,p,lx]=inputs.map(a=>{a.previousSibling.textContent=(+a.value).toFixed(a.step==1?0:1)+a.unit;return +a.value});
- historyPairs[59]=[p,lx];
- ctx.clearRect(0,0,250,122);ctx.fillStyle=ctx.strokeStyle='#141b19';ctx.font='bold 22px monospace';ctx.fillText(t.toFixed(1)+' C',5,24);
- ctx.font='bold 17px monospace';ctx.fillText('BAT '+b+'%',151,23);
- ctx.fillRect(5,31,240,1);ctx.fillText(p+' mW',5,53);ctx.fillText(lx+' lx',137,53);
- const height=(v,max)=>1+Math.round(27*Math.log1p(v)/Math.log1p(max));
- ctx.beginPath();ctx.lineWidth=1.5;
- historyPairs.forEach(([power,light],i)=>{
-  const x=5+i*4,h=height(power,2500);
-  ctx.fillRect(x,88-h,3,h);ctx.lineTo(x,120-height(light,120000))
- });
- ctx.stroke();
+ const [t,b,light]=inputs.map(a=>{a.previousSibling.textContent=(+a.value).toFixed(a.step==1?0:1)+a.unit;return +a.value});
+ historyPairs[79]=[light,b];
+ ctx.clearRect(0,0,128,32);ctx.fillStyle=ctx.strokeStyle='#f6fbff';ctx.font='bold 8px monospace';
+ const mv=(3.8+b*.004).toFixed(2);
+ ctx.fillText(t.toFixed(1)+' C',0,7);ctx.fillText(mv+' V',62,7);
+ ctx.fillText('LIT '+light+'%',0,19);ctx.fillText('BAT '+b+'%',0,31);
+ ctx.canvas.setAttribute('aria-label',t+' °C, '+mv+' V, light '+light+'%, battery '+b+'%');
+ for(let j=0;j<2;j++){
+  ctx.beginPath();
+  historyPairs.forEach((v,i)=>ctx.lineTo(48.5+i,19.5+j*12-Math.round(v[j]*.09)));
+  ctx.stroke()
+ }
 }
-document.querySelector('#step').onclick=()=>{
+function step(){
  historyPairs.shift();historyPairs.push([0,0]);draw();
- document.querySelector('#count').textContent=' +'+(++n*5)+' min'
-};draw()
+ document.querySelector('#count').textContent=' +'+(++n*2)+' s'
+}
+document.querySelector('#step').onclick=step;
+document.querySelector('#run').onclick=e=>{
+ if(timer){clearInterval(timer);timer=null}else timer=setInterval(step,2000);
+ e.target.textContent=timer?'Pause':'Run'
+};
+draw()
 </script></html>

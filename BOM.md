@@ -1,24 +1,20 @@
 ## Parts list
 
-[Kiwi Electronics](https://www.kiwi-electronics.com/nl/) product pages checked 27 December 2026. All lines showed stock at lookup. The store selected France, so the first price uses the actual ex-VAT listing and the second applies Dutch 21% VAT per pack, rounded to cents. Check delivery eligibility for lithium cells and the final NL checkout quote. Prices exclude shipping.
+TinyTronics.nl · 27 December 2026 · Dutch prices including 21% VAT. Each link opens the exact listing. Prices and stock can change. Shipping excluded.
 
-| Item | SKU (stock) | Buy | Ex VAT each | NL incl. each |
+| Item | Stock at check | Buy | Unit | Line |
 |---|---|---:|---:|---:|
-| [6 V 1.2 W Voltaic ETFE panel](https://www.kiwi-electronics.com/nl/zonnepaneel-6v-1-2w-etfe-coating-10690) | KW-2808 (10) | 2 | €13.99 | €16.93 |
-| [Adafruit bq25185 with 3.3 V buck](https://www.kiwi-electronics.com/nl/adafruit-bq25185-usb-dc-solar-charger-with-3-3v-buck-board-20433) | ADA-6092 (9) | 1 | €8.29 | €10.03 |
-| [PKCELL LP785060 protected 2500 mAh](https://www.kiwi-electronics.com/nl/lithium-polymer-li-po-accu-3-7v-2500mah-1044) | KW-1480 (226) | 1 | €8.49 | €10.27 |
-| [ItsyBitsy ESP32 PCB antenna](https://www.kiwi-electronics.com/nl/adafruit-itsybitsy-esp32-pcb-antenne-8-mb-flash-2-mb-psram-20025) | ADA-5889 (3) | 1 | €13.99 | €16.93 |
-| [Waveshare 2.13″ V4 mono HAT](https://www.kiwi-electronics.com/nl/e-ink-display-hat-v4-x-voor-raspberry-pi-2-13inch-250x122-3441) | WS-12915 (10) | 1 | €13.99 | €16.93 |
-| [Adafruit AHT20](https://www.kiwi-electronics.com/nl/adafruit-aht20-temperature-humidity-sensor-breakout-board-stemma-qt-qwiic-10419) | ADA-4566 (71) | 1 | €4.29 | €5.19 |
-| [Adafruit INA260 current and voltage sensor](https://www.kiwi-electronics.com/nl/adafruit-ina260-high-or-low-side-voltage-current-power-sensor-4222) | ADA-4226 (40) | 1 | €9.29 | €11.24 |
-| [Adafruit BH1750 ambient light sensor](https://www.kiwi-electronics.com/nl/adafruit-bh1750-light-sensor-stemma-qt-qwiic-10401) | ADA-4681 (27) | 1 | €4.39 | €5.31 |
-| [JST-PH 2.0 battery extension 50 cm](https://www.kiwi-electronics.com/nl/jst-ph-2-0-accu-verlengkabel-50cm-1052) | KW-1517 (197) | 1 | €1.49 | €1.80 |
-| [1N4001 diodes ×10 (use 2)](https://www.kiwi-electronics.com/nl/1n4001-diode-10-stuks-395) | KW-1525 (243) | 1 | €0.99 | €1.20 |
-| [10 kΩ ×10 (use 2)](https://www.kiwi-electronics.com/nl/weerstand-10k-ohm-1-4-watt-5-10-stuks-662) | KW-808 (14) | 1 | €0.79 | €0.96 |
-| [1 kΩ ×10 (use 1)](https://www.kiwi-electronics.com/nl/weerstand-1k-ohm-1-4-watt-5-10-stuks-656) | KW-806 (4) | 1 | €0.79 | €0.96 |
-| [Red 5 mm LEDs ×10 (use 1)](https://www.kiwi-electronics.com/nl/5mm-led-rood-diffuus-10-pack-412) | KW-1551 (250) | 1 | €1.19 | €1.44 |
-| [Red 22 AWG 10 m](https://www.kiwi-electronics.com/nl/draad-solide-kern-10m-22awg-rood-3991) | KW-2364 (130) | 1 | €2.29 | €2.77 |
-| [Black 22 AWG 10 m](https://www.kiwi-electronics.com/nl/draad-solide-kern-10m-22awg-zwart-3993) | KW-2366 (120) | 1 | €2.29 | €2.77 |
-| [Heat-shrink assortment](https://www.kiwi-electronics.com/nl/krimpkousjes-assortiment-1070) | KW-1496 (93) | 1 | €2.99 | €3.62 |
+| [ESP32-C3 SuperMini Plus · 007204](https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/esp32-c3-supermini-plus-development-board) | 500+ | 1 | €4.50 | €4.50 |
+| [0.91″ white SSD1306 OLED · 001711](https://www.tinytronics.nl/en/displays/oled/0.91-inch-oled-display-128*32-pixels-white-i2c) | 20+ | 1 | €4.00 | €4.00 |
+| [BAK N18650CL-29 2900 mAh · 006011](https://www.tinytronics.nl/en/power/batteries/18650/bak-18650-li-ion-battery-2900mah-8.25a-n18650cl-29) | 100+ | 1 | €3.25 | €3.25 |
+| [Single 18650 wired leaf-spring holder · 002633](https://www.tinytronics.nl/en/power/battery-holders-and-clips/18650/1x-18650-battery-holder-leaf-spring-contacts-wires-per-cell) | 500+ | 1 | €1.50 | €1.50 |
+| [TP4056 USB-C 1 A with protection · 002151](https://www.tinytronics.nl/en/power/bms-and-chargers/li-ion-and-li-po/with-protection-circuit/tp4056-usb-c-li-ion-charger-1a-with-li-ion-protection-circuit) | 500+ | 1 | €2.50 | €2.50 |
+| [SS22G08 slide switch · 002062](https://www.tinytronics.nl/en/switches/manual-switches/slide-switches/built-in-flip-switch-on-off-ss22g08) | 100+ | 1 | €0.60 | €0.60 |
+| [4.7 kΩ ¼ W × 10 · 007623](https://www.tinytronics.nl/en/components/resistors/resistors/resistor-4.7k%CF%89-1-4w-10-pieces) | 200+ | 1 | €0.50 | €0.50 |
+| [MF5A-3 10 kΩ NTC · 000762](https://www.tinytronics.nl/en/sensors/temperature/ntc-mf5a-3-10k) | 200+ | 1 | €0.25 | €0.25 |
+| [GL5528 photoresistor · 000759](https://www.tinytronics.nl/en/sensors/optical/light-and-color/gl5528-ldr-light-sensitive-resistor) | 1000+ | 1 | €0.30 | €0.30 |
+| [Green diffused 3 mm LED · 001132](https://www.tinytronics.nl/en/components/leds/leds/green-led-3mm-diffused) | 1000+ | 1 | €0.10 | €0.10 |
 
-**€125.28 estimated NL basket** including full packs. Also supply solder, insulation, thin foam mounting tape, hook-and-loop, PETG, epoxy, an 8 mm × 240 mm hardwood dowel, structural mounting tape, an insulated battery holder, 5 V USB-C supply and a Micro-B data cable from workshop stock. Tools include an iron, meter, cutters, file and printer or hand tools. Use the HAT’s bundled harness or solder to its marked pads. No bare cells or substitute pinouts.
+**Total €17.50** including complete packs. €2.50 remains under the €20 cap.
+
+**Reused at €0** — a bamboo skewer, a scrap of wood, insulated wire from a spare cable, insulating tape, solder and glue. Use an existing USB-A to USB-C data cable and 5 V supply. No printer required. If buying any of these, count the full additional price against the cap.

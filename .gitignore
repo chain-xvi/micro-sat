@@ -2,3 +2,4 @@
 site/satellite.png
 site/worker.mjs
 src/local.h
+__pycache__/
