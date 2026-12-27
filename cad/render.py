@@ -83,5 +83,5 @@ b.ops.mesh.primitive_uv_sphere_add(radius=3,location=(0,0,354));finish(b.context
 def aim(a):a.rotation_euler=(mathutils.Vector((0,0,186))-a.location).to_track_quat('-Z','Y').to_euler()
 for pos,power,size in [((-320,-370,690),4100000,420),((340,200,500),3500000,300),((140,-450,220),900000,280)]:
  b.ops.object.light_add(type='AREA',location=pos);a=b.context.object;a.data.energy=power;a.data.shape='DISK';a.data.size=size;aim(a)
-b.ops.object.camera_add(location=(310,-1100,490));a=b.context.object;aim(a);a.data.type='ORTHO';a.data.ortho_scale=422;s.camera=a
+b.ops.object.camera_add(location=(310,-1100,490));a=b.context.object;aim(a);a.data.type='ORTHO';a.data.clip_end=3000;a.data.ortho_scale=422;s.camera=a
 b.ops.render.render(write_still=True)

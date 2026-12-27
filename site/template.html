@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro-Sat — Solar desktop satellite build guide</title>
+<meta name="description" content="Build a solar-assisted desktop satellite with an ESP32, two solar wings, e-paper telemetry and a 3D-printed mast. Includes Dutch parts prices and wiring.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff581f'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}
+body{margin:0;color:#171c22;background:#f6f6f2;font:16px/1.6 Arial,sans-serif}
+header,main,footer{width:min(90%,1250px);margin:auto}a{color:inherit;text-underline-offset:4px}a:hover{color:#bc3909}
+header,nav,.brand,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{height:82px;border-bottom:1px solid #c8cacc;font-weight:600;font-size:14px}
+header a,.buttons a,footer a{text-decoration:none}.brand{gap:11px;font-size:21px;letter-spacing:-1px}
+.meta,th,code,.num,output{font: bold 12px/1.5 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase}
+.hero,.sim{display:grid;grid-template-columns:45% 55%;align-items:center}
+.hero{min-height:650px;padding:27px 0 44px}
+.tag:before{content:'';display:inline-block;width:10px;height:10px;background:#ff571c;margin-right:10px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(62px,8.35vw,121px);line-height:1;letter-spacing:-.088em;margin:28px 0 23px -5px}
+.intro{font-size:clamp(18px,1.52vw,22px);max-width:435px;color:#505860;line-height:1.48;letter-spacing:-.025em}
+.buttons{display:flex;gap:12px;margin:34px 0 42px;flex-wrap:wrap}
+.buttons a,button{padding:14px 21px;border:1px solid #aeb1b3;border-radius:6px;font:600 15px/1.5 Arial;cursor:pointer;background:transparent}
+.buttons a:first-child,button{background:#ff591e;color:#12181c;border-color:#ff591e}
+.buttons a:hover,button:hover{background:#191f25;color:white}
+.stats{display:flex;gap:clamp(12px,2.4vw,36px)}.stats b{font-size:23px;letter-spacing:-1px;display:block}.stats span{color:#63676a;font-size:11px}
+figure{margin:0;position:relative;background:radial-gradient(ellipse,#d8dfe5a8,transparent 71%)}
+figure:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#9da7b7 1px,transparent 1px);background-size:21px 21px;mask-image:radial-gradient(ellipse,#0008,transparent 77%)}
+figure img{display:block;width:100%;position:relative;filter:contrast(1.13) saturate(1.25)}
+.shadow{position:absolute;background:#222a38;opacity:.27;width:47%;height:8%;bottom:3%;left:29%;border-radius:50%;filter:blur(14px)}
+.beacon{position:absolute;top:11.9%;left:50%;transform:translate(-50%,-50%);width:1.5%;aspect-ratio:1;border-radius:50%;background:#ff3b00;box-shadow:0 0 9px 5px #ff3500aa;animation:flash 3s infinite}
+@keyframes flash{0%,9%,20%,100%{opacity:0}4%,14%{opacity:1}}
+figure figcaption{position:absolute;bottom:2%;right:0;color:#62676c}
+section{padding:55px 0 65px;border-top:1px solid #b9bdbf;position:relative}
+h2{font-size:clamp(38px,4.4vw,64px);letter-spacing:-.06em;line-height:1.1;margin-bottom:25px}
+h3{font-size:24px;letter-spacing:-.04em;margin:34px 0 10px}
+section p{max-width:810px;color:#424a50;margin:14px 0}
+.num{color:#b43b0c;display:block;margin-bottom:17px}
+.sim{grid-template-columns:48% 46%;gap:6%}
+.panel{padding:6%;border-radius:15px;background:#242a30;box-shadow:0 10px 24px #17233224}
+canvas{display:block;width:100%;background:#dce1d4;image-rendering:pixelated;border-radius:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:17px 26px;margin:25px 0}
+label{font-weight:bold;font-size:14px}output{float:right}input{display:block;width:100%;accent-color:#e95017;margin:11px 0 0}
+table{width:100%;border-collapse:collapse;text-align:left;margin:28px 0}
+th{background:#e5e8e7}td,th{padding:13px;border-bottom:1px solid #cfd2d1;vertical-align:top}
+pre{background:#1c242c;color:#f5f6ef;padding:25px;border-radius:8px;overflow:auto}
+code{font:14px/1.45 monospace;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+footer{padding:30px 0;border-top:1px solid #ccc}
+@media(max-width:900px){.hero,.sim{grid-template-columns:1fr;gap:26px}.hero{padding-top:48px}figure{max-width:580px;width:100%;margin:auto}nav{gap:12px}nav a:nth-child(-n+2){display:none}.intro{max-width:570px}h1{font-size:15vw}.buttons{margin:24px 0}.stats{gap:26px}header{font-size:13px;gap:9px}.brand{font-size:18px}.buttons a{padding:12px 14px}table{font-size:13px}th,td{padding:9px 5px;overflow-wrap:anywhere}th{font-size:10px;letter-spacing:0}section{padding:38px 0}figure figcaption{font-size:9px}.sim{display:flex;flex-direction:column;align-items:stretch}.panel{order:2}.row{flex-wrap:wrap}output{letter-spacing:0}}
+@media(max-width:500px){#parts td:nth-child(2),#parts th:nth-child(2){display:none}header>a:last-child{display:none}.controls{gap:18px 12px}.stats b{font-size:20px}.stats span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beacon{animation:none}}
+</style>
+<header><a class="brand" href="#"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(-32 18 18)" fill="currentColor"><rect x="1" y="12" width="9" height="12"/><rect x="12" y="10" width="12" height="16" rx="2"/><rect x="26" y="12" width="9" height="12"/><circle cx="18" cy="5" r="3" fill="#ff591e"/></g></svg>Micro-Sat</a>
+<nav><a href="#preview">Telemetry</a><a href="#parts">Parts list</a><a href="#wiring">Wiring</a><a href="#build">Build guide</a></nav>
+<a href="https://github.com/chain-xvi/micro-sat">GitHub ↗</a></header>
+<main><div class="hero"><div>
+<div class="meta tag">Desktop satellite &nbsp; / &nbsp; MS–01</div>
+<h1>Micro-Sat</h1>
+<p class="intro">A solar-powered satellite for your desk. Twin wings collect light while an e-ink display tracks temperature, humidity and sound.</p>
+<div class="buttons"><a href="#build">Build your own &nbsp; ↓</a><a href="#preview">Try telemetry</a></div>
+<div class="stats"><div><b>2 × 1.2 W</b><span class="meta">Solar array</span></div><div><b>2.13″</b><span class="meta">E-ink</span></div><div><b>€115.15</b><span class="meta">Est. parts</span></div></div></div>
+<figure><div class="shadow"></div><img src="satellite.webp" width="1500" style="height:auto;aspect-ratio:1500/1560" alt="3D concept of Micro-Sat with a red beacon, two solar panels and e-paper face on a long stand"><i class="beacon"></i><figcaption class="meta">Fig. 01 / Render</figcaption></figure></div>
+<section id="preview"><span class="num">01 / Simulator</span>
+<div class="sim"><div class="panel"><canvas id="screen" width="250" height="122" aria-label="Simulated e-ink readings and relative sound history"></canvas></div>
+<div><h2>Telemetry</h2><p>Adjust the simulated readings. Advance one wake cycle to add a sound sample. The hardware sleeps for five minutes between updates.</p>
+<div class="controls"></div><button id="step">Advance 5 min →</button> <span class="meta" id="count" aria-live="polite"></span></div></div></section>
+<section id="parts"><span class="num">02 / Dutch sourcing</span>@BOM@</section>
+<section id="wiring"><span class="num">03 / Connections</span>@WIRING@</section>
+<section id="build"><span class="num">04 / Assembly</span>@BUILD@</section>
+</main><footer class="meta"><a href="https://github.com/chain-xvi/micro-sat">Source files ↗</a>Prototype · Bench testing pending<a href="#">Top ↑</a></footer>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d'),bars=Array.from({length:60},(_,i)=>4+Math.round(9*Math.abs(Math.sin(i*3.7))+23*Math.pow(Math.sin(i*.18),10)));
+let n=0;
+const inputs=[['Temp','°C',-5,45,.1,22.6],['Humidity','%',0,100,1,48],['Battery',' V',3.6,4.2,.01,3.92],['Solar',' V',0,7.09,.01,5.84],['Sound','%',0,100,1,45]].map(([name,unit,min,max,step,v])=>{
+ const l=document.createElement('label');l.innerHTML=name+'<output></output><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" aria-label="'+name+'">';
+ document.querySelector('.controls').append(l);const a=l.lastChild;
+ a.oninput=draw;a.unit=unit;return a});
+function draw(){
+ const [t,h,b,p,s]=inputs.map(a=>{a.previousSibling.textContent=(+a.value).toFixed(a.step==.01?2:a.step==1?0:1)+a.unit;return +a.value});
+ ctx.clearRect(0,0,250,122);ctx.fillStyle='#141b19';ctx.font='bold 22px monospace';ctx.fillText(t.toFixed(1)+' C',5,24);
+ ctx.font='bold 15px monospace';ctx.fillText(h+'% RH',176,23);ctx.font='9px monospace';ctx.fillText('SOUND / RELATIVE',5,44);ctx.fillText('5 MIN',215,44);
+ bars.forEach((v,i)=>ctx.fillRect(5+i*4,88-v,3,v));ctx.fillRect(5,91,240,1);
+ ctx.font='bold 17px monospace';ctx.fillText('BAT '+b.toFixed(2)+'V',5,113);ctx.fillText('PV '+p.toFixed(2)+'V',146,113)
+}
+document.querySelector('#step').onclick=()=>{bars.shift();bars.push(1+Math.round(inputs[4].value*.37));draw();document.querySelector('#count').textContent=' +'+(++n*5)+' min'};draw()
+</script></html>

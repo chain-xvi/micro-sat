@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro-Sat — Solar desktop satellite build guide</title>
+<meta name="description" content="Build a solar-assisted desktop satellite with an ESP32, two solar wings, e-paper telemetry and a 3D-printed mast. Includes Dutch parts prices and wiring.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ff581f'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}
+body{margin:0;color:#171c22;background:#f6f6f2;font:16px/1.6 Arial,sans-serif}
+header,main,footer{width:min(90%,1250px);margin:auto}a{color:inherit;text-underline-offset:4px}a:hover{color:#bc3909}
+header,nav,.brand,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header{height:82px;border-bottom:1px solid #c8cacc;font-weight:600;font-size:14px}
+header a,.buttons a,footer a{text-decoration:none}.brand{gap:11px;font-size:21px;letter-spacing:-1px}
+.meta,th,code,.num,output{font: bold 12px/1.5 'Courier New',monospace;letter-spacing:1px;text-transform:uppercase}
+.hero,.sim{display:grid;grid-template-columns:45% 55%;align-items:center}
+.hero{min-height:650px;padding:27px 0 44px}
+.tag:before{content:'';display:inline-block;width:10px;height:10px;background:#ff571c;margin-right:10px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(62px,8.35vw,121px);line-height:1;letter-spacing:-.088em;margin:28px 0 23px -5px}
+.intro{font-size:clamp(18px,1.52vw,22px);max-width:435px;color:#505860;line-height:1.48;letter-spacing:-.025em}
+.buttons{display:flex;gap:12px;margin:34px 0 42px;flex-wrap:wrap}
+.buttons a,button{padding:14px 21px;border:1px solid #aeb1b3;border-radius:6px;font:600 15px/1.5 Arial;cursor:pointer;background:transparent}
+.buttons a:first-child,button{background:#ff591e;color:#12181c;border-color:#ff591e}
+.buttons a:hover,button:hover{background:#191f25;color:white}
+.stats{display:flex;gap:clamp(12px,2.4vw,36px)}.stats b{font-size:23px;letter-spacing:-1px;display:block}.stats span{color:#63676a;font-size:11px}
+figure{margin:0;position:relative;background:radial-gradient(ellipse,#d8dfe5a8,transparent 71%)}
+figure:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#9da7b7 1px,transparent 1px);background-size:21px 21px;mask-image:radial-gradient(ellipse,#0008,transparent 77%)}
+figure img{display:block;width:100%;position:relative;filter:contrast(1.13) saturate(1.25)}
+.shadow{position:absolute;background:#222a38;opacity:.27;width:47%;height:8%;bottom:3%;left:29%;border-radius:50%;filter:blur(14px)}
+.beacon{position:absolute;top:11.9%;left:50%;transform:translate(-50%,-50%);width:1.5%;aspect-ratio:1;border-radius:50%;background:#ff3b00;box-shadow:0 0 9px 5px #ff3500aa;animation:flash 3s infinite}
+@keyframes flash{0%,9%,20%,100%{opacity:0}4%,14%{opacity:1}}
+figure figcaption{position:absolute;bottom:2%;right:0;color:#62676c}
+section{padding:55px 0 65px;border-top:1px solid #b9bdbf;position:relative}
+h2{font-size:clamp(38px,4.4vw,64px);letter-spacing:-.06em;line-height:1.1;margin-bottom:25px}
+h3{font-size:24px;letter-spacing:-.04em;margin:34px 0 10px}
+section p{max-width:810px;color:#424a50;margin:14px 0}
+.num{color:#b43b0c;display:block;margin-bottom:17px}
+.sim{grid-template-columns:48% 46%;gap:6%}
+.panel{padding:6%;border-radius:15px;background:#242a30;box-shadow:0 10px 24px #17233224}
+canvas{display:block;width:100%;background:#dce1d4;image-rendering:pixelated;border-radius:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:17px 26px;margin:25px 0}
+label{font-weight:bold;font-size:14px}output{float:right}input{display:block;width:100%;accent-color:#e95017;margin:11px 0 0}
+table{width:100%;border-collapse:collapse;text-align:left;margin:28px 0}
+th{background:#e5e8e7}td,th{padding:13px;border-bottom:1px solid #cfd2d1;vertical-align:top}
+pre{background:#1c242c;color:#f5f6ef;padding:25px;border-radius:8px;overflow:auto}
+code{font:14px/1.45 monospace;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+footer{padding:30px 0;border-top:1px solid #ccc}
+@media(max-width:900px){.hero,.sim{grid-template-columns:1fr;gap:26px}.hero{padding-top:48px}figure{max-width:580px;width:100%;margin:auto}nav{gap:12px}nav a:nth-child(-n+2){display:none}.intro{max-width:570px}h1{font-size:15vw}.buttons{margin:24px 0}.stats{gap:26px}header{font-size:13px;gap:9px}.brand{font-size:18px}.buttons a{padding:12px 14px}table{font-size:13px}th,td{padding:9px 5px;overflow-wrap:anywhere}th{font-size:10px;letter-spacing:0}section{padding:38px 0}figure figcaption{font-size:9px}.sim{display:flex;flex-direction:column;align-items:stretch}.panel{order:2}.row{flex-wrap:wrap}output{letter-spacing:0}}
+@media(max-width:500px){#parts td:nth-child(2),#parts th:nth-child(2){display:none}header>a:last-child{display:none}.controls{gap:18px 12px}.stats b{font-size:20px}.stats span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.beacon{animation:none}}
+</style>
+<header><a class="brand" href="#"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(-32 18 18)" fill="currentColor"><rect x="1" y="12" width="9" height="12"/><rect x="12" y="10" width="12" height="16" rx="2"/><rect x="26" y="12" width="9" height="12"/><circle cx="18" cy="5" r="3" fill="#ff591e"/></g></svg>Micro-Sat</a>
+<nav><a href="#preview">Telemetry</a><a href="#parts">Parts list</a><a href="#wiring">Wiring</a><a href="#build">Build guide</a></nav>
+<a href="https://github.com/chain-xvi/micro-sat">GitHub ↗</a></header>
+<main><div class="hero"><div>
+<div class="meta tag">Desktop satellite &nbsp; / &nbsp; MS–01</div>
+<h1>Micro-Sat</h1>
+<p class="intro">A solar-powered satellite for your desk. Twin wings collect light while an e-ink display tracks temperature, humidity and sound.</p>
+<div class="buttons"><a href="#build">Build your own &nbsp; ↓</a><a href="#preview">Try telemetry</a></div>
+<div class="stats"><div><b>2 × 1.2 W</b><span class="meta">Solar array</span></div><div><b>2.13″</b><span class="meta">E-ink</span></div><div><b>€115.15</b><span class="meta">Est. parts</span></div></div></div>
+<figure><div class="shadow"></div><img src="satellite.webp" width="1500" style="height:auto;aspect-ratio:1500/1560" alt="3D concept of Micro-Sat with a red beacon, two solar panels and e-paper face on a long stand"><i class="beacon"></i><figcaption class="meta">Fig. 01 / Render</figcaption></figure></div>
+<section id="preview"><span class="num">01 / Simulator</span>
+<div class="sim"><div class="panel"><canvas id="screen" width="250" height="122" aria-label="Simulated e-ink readings and relative sound history"></canvas></div>
+<div><h2>Telemetry</h2><p>Adjust the simulated readings. Advance one wake cycle to add a sound sample. The hardware sleeps for five minutes between updates.</p>
+<div class="controls"></div><button id="step">Advance 5 min →</button> <span class="meta" id="count" aria-live="polite"></span></div></div></section>
+<section id="parts"><span class="num">02 / Dutch sourcing</span><h2>Parts list</h2>
+<p><a href="https://www.kiwi-electronics.com/nl/">Kiwi Electronics</a> product pages checked 27 December 2026. All lines showed stock at lookup. The store selected France, so the first price uses the actual ex-VAT listing and the second applies Dutch 21% VAT per pack, rounded to cents. Check delivery eligibility for lithium cells and the final NL checkout quote. Prices exclude shipping.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>SKU</th>
+<th style="text-align: right;">Buy</th>
+<th style="text-align: right;">Ex VAT each</th>
+<th style="text-align: right;">NL incl. each</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/zonnepaneel-6v-1-2w-etfe-coating-10690">6 V 1.2 W Voltaic ETFE panel</a></td>
+<td>KW-2808</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">€13.99</td>
+<td style="text-align: right;">€16.93</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/adafruit-bq25185-usb-dc-solar-charger-with-3-3v-buck-board-20433">Adafruit bq25185 with 3.3 V buck</a></td>
+<td>ADA-6092</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€8.29</td>
+<td style="text-align: right;">€10.03</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/lithium-polymer-li-po-accu-3-7v-2500mah-1044">PKCELL LP785060 protected 2500 mAh</a></td>
+<td>KW-1480</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€8.49</td>
+<td style="text-align: right;">€10.27</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/adafruit-itsybitsy-esp32-pcb-antenne-8-mb-flash-2-mb-psram-20025">ItsyBitsy ESP32 PCB antenna</a></td>
+<td>ADA-5889</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€13.99</td>
+<td style="text-align: right;">€16.93</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/e-ink-display-hat-v4-x-voor-raspberry-pi-2-13inch-250x122-3441">Waveshare 2.13″ V4 mono HAT</a></td>
+<td>WS-12915</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€13.99</td>
+<td style="text-align: right;">€16.93</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/adafruit-aht20-temperature-humidity-sensor-breakout-board-stemma-qt-qwiic-10419">Adafruit AHT20</a></td>
+<td>ADA-4566</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€4.29</td>
+<td style="text-align: right;">€5.19</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/elektretmicrofoon-versterker-max4466-met-instelbare-gain-806">Adafruit MAX4466</a></td>
+<td>ADA-1063</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€6.79</td>
+<td style="text-align: right;">€8.22</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/1n4001-diode-10-stuks-395">1N4001 diodes ×10 (use 2)</a></td>
+<td>KW-1525</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€0.99</td>
+<td style="text-align: right;">€1.20</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/weerstand-10k-ohm-1-4-watt-5-10-stuks-662">10 kΩ ×10 (use 6)</a></td>
+<td>KW-808</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€0.79</td>
+<td style="text-align: right;">€0.96</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/weerstand-1k-ohm-1-4-watt-5-10-stuks-656">1 kΩ ×10 (use 1)</a></td>
+<td>KW-806</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€0.79</td>
+<td style="text-align: right;">€0.96</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/5mm-led-rood-diffuus-10-pack-412">Red 5 mm LEDs ×10 (use 1)</a></td>
+<td>KW-1551</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€1.19</td>
+<td style="text-align: right;">€1.44</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/draad-solide-kern-10m-22awg-rood-3991">Red 22 AWG 10 m</a></td>
+<td>KW-2364</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€2.29</td>
+<td style="text-align: right;">€2.77</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/draad-solide-kern-10m-22awg-zwart-3993">Black 22 AWG 10 m</a></td>
+<td>KW-2366</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€2.29</td>
+<td style="text-align: right;">€2.77</td>
+</tr>
+<tr>
+<td><a href="https://www.kiwi-electronics.com/nl/krimpkousjes-assortiment-1070">Heat-shrink assortment</a></td>
+<td>KW-1496</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">€2.99</td>
+<td style="text-align: right;">€3.62</td>
+</tr>
+</tbody>
+</table>
+<p><strong>€115.15 estimated NL basket</strong> including full packs. Also supply solder, insulation, thin foam mounting tape, hook-and-loop, PETG, epoxy, a heavy ballast tile, 5 V USB-C supply and a Micro-B data cable from workshop stock. Tools include an iron, meter, cutters, file and printer or hand tools. Use the HAT’s bundled harness or solder to its marked pads. No bare cells or substitute pinouts.</p></section>
+<section id="wiring"><span class="num">03 / Connections</span><h2>Wiring</h2>
+<p><strong>Soldering required.</strong> Disconnect USB and the battery, cover both panels and keep the battery off the bench during fabrication. Follow labels, never wire colours. All GND points share one return. Insulate every splice.</p>
+<pre><code class="language-text">LEFT +  ──┬── 1N4001 ──┐   bands toward VIN
+          │             ├── VIN ┌───────────────┐
+RIGHT + ──┼── 1N4001 ──┘       │ ADA-6092      │
+          │           USB-C ────┤ bq25185       ├─ 4.5V ── Itsy BAT
+          │           pack ⇄ JST│ power path    │           │
+          │                     └── BAT ────────┘        onboard LDO
+          │                          │                      │
+          └─ 30k ─┬─ A5              └─ 10k ─┬─ A4         3V3
+                 10k                        10k             │
+                  G                          G         HAT + sensors
+</code></pre>
+<p>The crossing on RIGHT + has no connection to the vertical left sense lead. Use three 10 kΩ in series for 30 kΩ. Fit dividers near the MCU.</p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both panel negatives</td>
+<td>G</td>
+<td>Common with Itsy G and charger G</td>
+</tr>
+<tr>
+<td>Each panel +</td>
+<td>Separate diode anode</td>
+<td>Join striped cathodes at charger VIN</td>
+</tr>
+<tr>
+<td>Protected cell</td>
+<td>Charger JST-PH</td>
+<td>Check + and − with meter against BAT and G</td>
+</tr>
+<tr>
+<td>Charger 4.5V load</td>
+<td>Itsy BAT</td>
+<td>4.5 V maximum, follows cell on battery</td>
+</tr>
+<tr>
+<td>Charger EN</td>
+<td>G</td>
+<td>Disable unused buck and green lamp. Leave 3V and VU open</td>
+</tr>
+<tr>
+<td>Charger BAT pad</td>
+<td>10 kΩ → A4 (37) → 10 kΩ → G</td>
+<td>Sense only</td>
+</tr>
+<tr>
+<td>Left + before diode</td>
+<td>30 kΩ → A5 (36) → 10 kΩ → G</td>
+<td>Panel terminal voltage</td>
+</tr>
+<tr>
+<td>Itsy 3.3V / G</td>
+<td>VCC / GND of HAT and MAX4466, VIN / GND of AHT20</td>
+<td>3.3 V signals only</td>
+</tr>
+<tr>
+<td>Itsy SCK (19), MOSI (21)</td>
+<td>HAT CLK, DIN</td>
+<td>4-wire SPI, MISO unused</td>
+</tr>
+<tr>
+<td>D32, D33</td>
+<td>HAT CS, DC</td>
+<td>In that order</td>
+</tr>
+<tr>
+<td>D14, A0 (25)</td>
+<td>HAT RST, BUSY</td>
+<td>BUSY is an MCU input</td>
+</tr>
+<tr>
+<td>SDA (15), SCL (27)</td>
+<td>AHT20 SDA, SCL</td>
+<td>I²C address 0x38</td>
+</tr>
+<tr>
+<td>A3 (38)</td>
+<td>MAX4466 OUT</td>
+<td>Short lead with ground</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>1 kΩ → red LED anode</td>
+<td>Short leg / flat side to G</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://learn.adafruit.com/adafruit-itsybitsy-esp32/pinouts">ItsyBitsy pinout</a> · <a href="https://learn.adafruit.com/adafruit-bq25185-usb-dc-solar-charger-with-3-3v-buck-board/pinouts">Charger pinout</a> · <a href="https://www.waveshare.com/wiki/2.13inch_e-Paper_HAT_Manual">Waveshare V4</a></p></section>
+<section id="build"><span class="num">04 / Assembly</span><h2>Build guide</h2>
+<h3>01 / Print and dry-fit</h3>
+<p>Use the <a href="https://github.com/chain-xvi/micro-sat/tree/main/cad">CAD folder</a>. Print two each of mast and wing, four angles and one each of body, back, foot, join and cap. Use PETG, 0.2 mm layers, four perimeters and 25% infill. Increase foot infill to 80%. Print as exported, with a brim on upright mast sections and local support under horizontal holes if needed. File socket faces for a slip fit. Regenerate with <code>openscad -D 'part="wing"' -o wing.stl cad/sat.scad</code> from the project root.</p>
+<p>Join the two 120 mm mast halves end to end inside the sleeve, 21 mm per side. Seat in foot and inverted cap. Centre the cap plate under the shell. Dry-fit, then epoxy the joints square. Bond the foot to a heavy, wider tile. Check stability with simulated payload and a loose cable before installing the battery. Keep away from edges.</p>
+<h3>02 / Fit the wings</h3>
+<p>Orient both trays with recesses forward and narrow slotted tabs inward. Butt tabs against the sides of the body at mid-depth, centred vertically. Bond two L angles per side behind the tabs, one above and one below the wire path. The inside of each angle fits around the tab-to-wall corner. Leave the middle 20 mm free. After full cure, check each side with a 65 g dummy load over padding.</p>
+<p>Solder short leads to covered panel pads, route through the large openings and side holes and relieve strain with tape. Pad the hole edges. Bond the panel rims on thin outdoor foam tape without covering cells or loading solder joints. Label the left positive from the front. Aim the active faces at the brightest safe window. Keep heat and direct sun off the cell.</p>
+<h3>03 / Assemble and inspect</h3>
+<p>Wire from the table. Use a protected 1S 4.2 V full-charge pack only. Leave the 1 A jumper intact for the specified 2500 mAh cell (standard 0.5C = 1.25 A, <a href="https://www.kiwi-electronics.com/image/catalog/pdf/LP785060%202500mAh%203.7V%2020220705%5B75%5D.pdf">cell sheet</a>). Never solder on the pouch or modify its protection. Check for shorts and diode direction. With the MCU disconnected, test charger USB-C from a regulated 5 V source rated at least 1.5 A. Confirm load ≤4.5 V and correct polarity. Remove power before reconnecting.</p>
+<p>Pass the HAT header through the front opening. Mount the 65 × 30 mm PCB on insulating tape bridges at its ends, adding plastic backing strips if needed. Avoid glass pressure. Fit the LED through the roof. Place mic and AHT20 behind opposite vent banks away from the regulator. Secure the MCU on an insulated inner side and charger by the rear cable slot with USB-C accessible. Keep metal clear of the antenna. Fit the pack in a loose, insulated 70 × 56 mm pocket across the inner rear cover, clear of the plug and hot parts. Provide slack, expansion space and a smooth divider. Route a short USB-C plug through the slot before closing if needed. Fasten the cover with removable tape after testing.</p>
+<h3>04 / Flash and commission</h3>
+<p>Install <a href="https://docs.platformio.org/en/latest/core/installation/index.html">PlatformIO Core</a>. From the repository root run <code>pio run</code>, then <code>pio run -t upload</code> via the ItsyBitsy Micro-B data port. Use <code>pio device monitor -b 115200</code>. The generic ESP32 target uses explicit ItsyBitsy pins and only the first 4 MB of flash. Disconnect the power harness for initial programming. With no battery reading the code sleeps immediately.</p>
+<p>Unplug programming USB. Check JST polarity, connect the charged cell last, then reset. Confirm 3.3 V at the sensors, two flashes and a full refresh. Verify A4 ≈ half cell voltage and A5 ≈ one quarter left-panel voltage. Compare displayed readings to a meter. Adjust each scale in src/main.cpp by multiplying it by measured/displayed at a stable midrange voltage. ADC values near darkness can read incorrectly. If the screen stays white verify V4 mono, BUSY, RST and harness order. Dashes indicate AHT20 communication or CRC failure.</p>
+<p>Test one wing at a time outdoors briefly with the enclosure shaded, covering the other. On a partly charged cell check VIN, orange charging LED and positive net battery current with an inline JST meter. Never put a meter in current mode across a cell. Cover both panels and repeat on charger USB-C. Stop for a red fault, warmth at the pouch, swelling or damage. Charge attended at room temperature on a nonflammable surface. The two-wire pack provides no external temperature signal. The charger stops after six continuous hours of charging. Check the pack and remove all input power before a fresh supervised session.</p>
+<h3>05 / Read the data</h3>
+<p>Each wake adds one short burst of 2048 microphone samples to a 60-bar RTC history. Speak during startup and compare against a quiet reset-free cycle. Adjust the mic trimmer if bars saturate. Bar height uses logarithmic RMS after removing DC. The scale is relative, with no SPL calibration or audio storage. Cold starts clear history. PV shows left-panel voltage only. It cannot establish charging current.</p>
+<p>After refreshing, the controller hibernates and ESP32 sleeps for five minutes. Below a 3.60 V battery reading it skips refresh and checks again after 30 minutes. The screen can therefore show stale data. Recharge promptly and disconnect the pack for storage. Protection is a last resort.</p>
+<p><strong>0 mW applies to image retention alone.</strong> Measure sleep and active current at the pack with both inputs dark. For example, 80 mA for 4 s plus 1 mA for 300 s averages 2.04 mA, about 49 mAh/day. These are assumptions. The mic, HAT, regulators and 0.2 mA battery divider still draw power. The pair is rated around 400 mA combined at peak sun before losses. Indoor lighting may supply very little. Use USB-C whenever daily harvest falls short.</p>
+<h3>No printer</h3>
+<p>Use a 100 × 90 × 60 mm vented ABS project box, a 240 mm hardwood dowel fixed into a weighted wood base and a drilled wood block bonded under the enclosure. Cut two 136 × 72 mm plastic trays with wire slots, fix with right-angle brackets and tape panels to the trays. Drill and deburr before fitting any electronics. Insulate screw ends and keep all fasteners away from the battery. Soldering and electrical checks remain the same.</p></section>
+</main><footer class="meta"><a href="https://github.com/chain-xvi/micro-sat">Source files ↗</a>Prototype · Bench testing pending<a href="#">Top ↑</a></footer>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d'),bars=Array.from({length:60},(_,i)=>4+Math.round(9*Math.abs(Math.sin(i*3.7))+23*Math.pow(Math.sin(i*.18),10)));
+let n=0;
+const inputs=[['Temp','°C',-5,45,.1,22.6],['Humidity','%',0,100,1,48],['Battery',' V',3.6,4.2,.01,3.92],['Solar',' V',0,7.09,.01,5.84],['Sound','%',0,100,1,45]].map(([name,unit,min,max,step,v])=>{
+ const l=document.createElement('label');l.innerHTML=name+'<output></output><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" aria-label="'+name+'">';
+ document.querySelector('.controls').append(l);const a=l.lastChild;
+ a.oninput=draw;a.unit=unit;return a});
+function draw(){
+ const [t,h,b,p,s]=inputs.map(a=>{a.previousSibling.textContent=(+a.value).toFixed(a.step==.01?2:a.step==1?0:1)+a.unit;return +a.value});
+ ctx.clearRect(0,0,250,122);ctx.fillStyle='#141b19';ctx.font='bold 22px monospace';ctx.fillText(t.toFixed(1)+' C',5,24);
+ ctx.font='bold 15px monospace';ctx.fillText(h+'% RH',176,23);ctx.font='9px monospace';ctx.fillText('SOUND / RELATIVE',5,44);ctx.fillText('5 MIN',215,44);
+ bars.forEach((v,i)=>ctx.fillRect(5+i*4,88-v,3,v));ctx.fillRect(5,91,240,1);
+ ctx.font='bold 17px monospace';ctx.fillText('BAT '+b.toFixed(2)+'V',5,113);ctx.fillText('PV '+p.toFixed(2)+'V',146,113)
+}
+document.querySelector('#step').onclick=()=>{bars.shift();bars.push(1+Math.round(inputs[4].value*.37));draw();document.querySelector('#count').textContent=' +'+(++n*5)+' min'};draw()
+</script></html>
